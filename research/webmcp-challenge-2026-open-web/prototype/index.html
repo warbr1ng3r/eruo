@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доска ремонтного кафе</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f5f4ed;
+      --paper: #fffefa;
+      --ink: #20342c;
+      --green: #245948;
+      --muted: #4c6157;
+      --line: #d3ded3;
+      --ready: #e2eee4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+    header { background: #193c32; color: var(--paper); }
+    .wrap { max-width: 1152px; margin: auto; padding: 26px 24px; }
+    header .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 36px); letter-spacing: -.04em; }
+    header p { color: #d6e8df; }
+    h2 { margin: 0 0 14px; font-size: 19px; line-height: 1.2; }
+    p { margin: 0; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr); gap: 16px; }
+    .side { display: grid; align-content: start; gap: 16px; }
+    .panel { padding: 18px; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; }
+    .cards { display: grid; gap: 8px; }
+    .card { display: flex; align-items: flex-start; justify-content: space-between; gap: 11px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; }
+    .title { font-weight: 650; }
+    .id { margin-right: 7px; color: var(--muted); font: 13px ui-monospace, monospace; }
+    .meta { margin-top: 3px; color: var(--muted); font-size: 14px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 5px; background: var(--ready); color: var(--green); font-size: 13px; font-weight: 600; }
+    .badge.wait { background: #f7ebd8; color: #674122; }
+    #registration { border: 1px solid #70a391; color: #f0fff4; background: #285447; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .card-actions { margin-top: 7px; }
+    button, select { font: inherit; font-size: 14px; min-height: 36px; border-radius: 6px; }
+    button { border: 1px solid #9db8a8; padding: 6px 10px; color: var(--green); background: #f5faf5; cursor: pointer; }
+    button:hover { background: var(--ready); }
+    button:disabled { opacity: .62; cursor: wait; }
+    button.primary { color: white; background: var(--green); border-color: var(--green); }
+    button.primary:hover { background: #193c32; }
+    :focus-visible { outline: 2px solid #226d57; outline-offset: 3px; }
+    select { padding: 4px; background: white; color: var(--ink); border: 1px solid #9db8a8; }
+    form, details, details .actions { margin-top: 14px; }
+    summary { font-weight: 650; cursor: pointer; }
+    #feedback { min-height: 1.5em; margin-top: 10px; color: var(--green); overflow-wrap: anywhere; }
+    #history { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted); }
+    #history li + li { margin-top: 5px; }
+    @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } header .wrap { flex-wrap: wrap; } }
+    @media (max-width: 390px) { .wrap { padding-inline: 12px; } .card { flex-wrap: wrap; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div>
+        <h1>Доска ремонтного кафе</h1>
+        <p>Проверьте, как доска учитывает занятость волонтёров и заявки, которые ждут деталь.</p>
+      </div>
+      <span class="badge" id="registration" role="status">WebMCP подключается</span>
+    </div>
+  </header>
+  <main class="wrap grid">
+    <section class="panel" aria-labelledby="queue-title">
+      <h2 id="queue-title">Очередь заявок</h2>
+      <div class="cards" id="requests"></div>
+      <form class="actions" id="manual">
+        <select name="request_id" aria-label="Заявка"></select>
+        <select name="volunteer_id" aria-label="Волонтёр"></select>
+        <button class="primary">Предложить вручную</button>
+      </form>
+      <details open>
+        <summary>Прогон через WebMCP</summary>
+        <div class="actions" id="scenario">
+          <button type="button" id="reset">Сбросить доску</button>
+          <button type="button" data-request="R3" data-volunteer="chen">Велосипед → Чен</button>
+          <button type="button" data-request="R2" data-volunteer="ben">Тостер → Бен</button>
+          <button type="button" id="free-ben">Освободить Бена</button>
+          <button type="button" data-request="R4" data-volunteer="ben">Лампа → Бен</button>
+          <button type="button" data-request="R2" data-volunteer="ben">Повторить тостер</button>
+        </div>
+      </details>
+      <p id="feedback" aria-live="polite"></p>
+    </section>
+    <div class="side">
+      <section class="panel" aria-labelledby="volunteers-title">
+        <h2 id="volunteers-title">Волонтёры</h2>
+        <div class="cards" id="volunteers"></div>
+      </section>
+      <section class="panel" aria-labelledby="history-title">
+        <h2 id="history-title">Журнал действий</h2>
+        <ol id="history"></ol>
+      </section>
+    </div>
+  </main>
+  <script>
+    const skills = { textile: 'Текстиль', electric: 'Электроприборы', bicycle: 'Велосипеды' };
+    const fixtures = {
+      requests: [
+        { id: 'R1', title: 'Молния на куртке', skill: 'textile', assignment: { volunteerId: 'ada', status: 'confirmed' } },
+        { id: 'R2', title: 'Тостер', skill: 'electric' },
+        { id: 'R3', title: 'Тормоз велосипеда', skill: 'bicycle' },
+        { id: 'R4', title: 'Лампа', skill: 'electric', blocker: 'Нужна деталь' }
+      ],
+      volunteers: [
+        { id: 'ada', name: 'Ада', skill: 'textile', busy: false },
+        { id: 'ben', name: 'Бен', skill: 'electric', busy: true },
+        { id: 'chen', name: 'Чен', skill: 'bicycle', busy: false }
+      ]
+    };
+
+    function reject(code, message) { return { ok: false, code, message }; }
+
+    function reservedRequest(board, volunteerId) {
+      return board.requests.find(request => request.assignment?.volunteerId === volunteerId);
+    }
+
+    function assignmentIssue(board, request, volunteer) {
+      if (!request) return reject('unknown_request', 'Заявка не найдена');
+      if (!volunteer) return reject('unknown_volunteer', 'Волонтёр не найден');
+      if (request.blocker) return reject('waiting_for_part', request.blocker);
+      if (request.assignment) return reject('already_reserved', 'У заявки уже есть назначение');
+      if (request.skill !== volunteer.skill) return reject('skill_mismatch', 'Неподходящий навык');
+      if (volunteer.busy) return reject('volunteer_busy', 'Волонтёр занят');
+      if (reservedRequest(board, volunteer.id)) return reject('volunteer_reserved', 'Слот уже зарезервирован');
+      return null;
+    }
+
+    function requestStatus(board, request) {
+      if (request.assignment) {
+        const name = board.volunteers.find(person => person.id === request.assignment.volunteerId).name;
+        const label = request.assignment.status === 'confirmed' ? 'Закреплена' : 'Предложение';
+        return { status: request.assignment.status, message: label + ' · ' + name };
+      }
+      const candidates = board.volunteers.filter(person => person.skill === request.skill);
+      const issues = candidates.map(person => assignmentIssue(board, request, person));
+      if (issues.some(issue => issue === null)) return { status: 'ready', message: 'Готова к назначению' };
+      return { status: 'waiting', message: issues[0]?.message ?? 'Ждёт волонтёра с нужным навыком' };
+    }
+
+    function readBoard(board) {
+      return {
+        requests: board.requests.map(request => ({ ...request, ...requestStatus(board, request) })),
+        volunteers: board.volunteers.map(person => ({ ...person, reservedRequest: reservedRequest(board, person.id)?.id ?? null }))
+      };
+    }
+
+    function proposeAssignment(board, input) {
+      const request = board.requests.find(item => item.id === input.request_id);
+      const volunteer = board.volunteers.find(person => person.id === input.volunteer_id);
+      const issue = assignmentIssue(board, request, volunteer);
+      if (issue) return { board, result: issue };
+
+      const assignment = { volunteerId: volunteer.id, status: 'proposed' };
+      return {
+        board: { ...board, requests: board.requests.map(item => item === request ? { ...item, assignment } : item) },
+        result: { ok: true, request_id: request.id, volunteer_id: volunteer.id, status: 'proposed', message: 'Назначение предложено' }
+      };
+    }
+
+    const requests = document.querySelector('#requests');
+    const volunteers = document.querySelector('#volunteers');
+    const history = document.querySelector('#history');
+    const form = document.querySelector('#manual');
+    const feedback = document.querySelector('#feedback');
+    const registration = document.querySelector('#registration');
+    const modelContext = document.modelContext;
+    let board;
+    let log;
+
+    function render() {
+      const focused = document.activeElement?.id;
+      const snapshot = readBoard(board);
+      requests.innerHTML = snapshot.requests.map(request => {
+        const review = request.assignment?.status === 'proposed'
+          ? '<div class="actions card-actions"><button data-review="confirm" data-id="' + request.id + '">Подтвердить</button><button data-review="cancel" data-id="' + request.id + '">Отменить</button></div>'
+          : '';
+        return '<article class="card" data-request-card="' + request.id + '"><div><div class="title"><span class="id">' +
+          request.id + '</span>' + request.title + '</div><div class="meta">' + skills[request.skill] + '</div>' + review +
+          '</div><span class="badge ' + (request.status === 'waiting' ? 'wait' : '') + '">' + request.message + '</span></article>';
+      }).join('');
+      volunteers.innerHTML = snapshot.volunteers.map(person => {
+        const availableLabel = person.reservedRequest ? 'Слот зарезервирован' : 'Свободен';
+        const availability = person.busy ? 'Занят' : availableLabel;
+        const slot = person.reservedRequest ? ' · ' + person.reservedRequest : '';
+        return '<article class="card" data-volunteer-card="' + person.id + '"><div class="title">' + person.name +
+          '<div class="meta">' + skills[person.skill] + ' · ' + availability + slot +
+          '</div></div><button id="availability-' + person.id + '" data-toggle="' + person.id +
+          '" aria-label="' + (person.busy ? 'Освободить ' : 'Отметить занятость: ') + person.name +
+          '">' + (person.busy ? 'Освободить' : 'Отметить занятым') + '</button></article>';
+      }).join('');
+      history.replaceChildren(...log.slice(-6).reverse().map(text => {
+        const row = document.createElement('li');
+        row.textContent = text;
+        return row;
+      }));
+      if (focused && document.activeElement === document.body) document.getElementById(focused)?.focus();
+    }
+
+    function record(message) {
+      log.push(message);
+      feedback.textContent = message;
+      render();
+    }
+
+    function reset() {
+      board = structuredClone(fixtures);
+      log = ['R1 закреплена за Адой'];
+      feedback.textContent = 'Доска сброшена';
+      render();
+    }
+
+    function stage(input, actor) {
+      const { board: next, result } = proposeAssignment(board, input);
+      board = next;
+      const request = board.requests.find(item => item.id === input.request_id);
+      const volunteer = board.volunteers.find(person => person.id === input.volunteer_id);
+      record(actor + ' · ' + (request?.id ?? 'заявка') + ' → ' + (volunteer?.name ?? 'волонтёр') + ' · ' + result.message);
+      return result;
+    }
+
+    function setBusy(id, busy) {
+      const person = board.volunteers.find(item => item.id === id);
+      if (person.busy === busy) return;
+      board = { ...board, volunteers: board.volunteers.map(item => item === person ? { ...item, busy } : item) };
+      record('Сотрудник · ' + person.name + (busy ? ' занят' : ' свободен'));
+    }
+
+    form.elements.request_id.innerHTML = fixtures.requests.map(request => '<option value="' + request.id + '">' + request.id + ' · ' + request.title + '</option>').join('');
+    form.elements.volunteer_id.innerHTML = fixtures.volunteers.map(person => '<option value="' + person.id + '">' + person.name + '</option>').join('');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      stage(Object.fromEntries(new FormData(form)), 'Сотрудник');
+    });
+    volunteers.addEventListener('click', event => {
+      const id = event.target.dataset.toggle;
+      if (id) setBusy(id, !board.volunteers.find(person => person.id === id).busy);
+    });
+    requests.addEventListener('click', event => {
+      const { id, review } = event.target.dataset;
+      const request = board.requests.find(item => item.id === id);
+      if (!review || !request || request.assignment?.status !== 'proposed') return;
+      const assignment = review === 'confirm' ? { ...request.assignment, status: 'confirmed' } : undefined;
+      board = { ...board, requests: board.requests.map(item => item === request ? { ...item, assignment } : item) };
+      record('Сотрудник · ' + request.id + (assignment ? ' подтверждена' : ' отменена'));
+    });
+
+    const requestId = { type: 'string', description: 'Идентификатор заявки', enum: fixtures.requests.map(item => item.id) };
+    const tools = [
+      {
+        name: 'read_board', description: 'Прочитать заявки, причины ожидания, занятость и зарезервированные слоты',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        annotations: { readOnlyHint: true },
+        execute: () => readBoard(board)
+      },
+      {
+        name: 'stage_assignment', description: 'Предложить назначение на общей доске. При отказе возвращает причину',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            request_id: requestId,
+            volunteer_id: { type: 'string', description: 'Идентификатор волонтёра', enum: fixtures.volunteers.map(person => person.id) }
+          },
+          required: ['request_id', 'volunteer_id'],
+          additionalProperties: false
+        },
+        execute: input => stage(input, 'WebMCP')
+      },
+      {
+        name: 'explain_waiting', description: 'Показать текущее состояние заявки и причину ожидания',
+        inputSchema: { type: 'object', properties: { request_id: requestId }, required: ['request_id'], additionalProperties: false },
+        annotations: { readOnlyHint: true },
+        execute: ({ request_id }) => {
+          const request = board.requests.find(item => item.id === request_id);
+          return request ? { ok: true, request_id, ...requestStatus(board, request) } : reject('unknown_request', 'Заявка не найдена');
+        }
+      }
+    ];
+    reset();
+
+    if (modelContext) {
+      Promise.all(tools.map(tool => modelContext.registerTool(tool))).then(() => {
+        registration.textContent = 'WebMCP · 3 инструмента';
+      }).catch(error => {
+        registration.textContent = 'Ошибка WebMCP: ' + error.message;
+      });
+    } else {
+      registration.textContent = 'WebMCP недоступен в этом браузере';
+    }
+
+    document.querySelector('#reset').addEventListener('click', reset);
+    document.querySelector('#free-ben').addEventListener('click', () => setBusy('ben', false));
+    document.querySelector('#scenario').addEventListener('click', async event => {
+      const { request, volunteer } = event.target.dataset;
+      if (!request) return;
+      const button = event.target;
+      button.disabled = true;
+      try {
+        const registered = await modelContext?.getTools?.();
+        const tool = registered?.find(item => item.name === 'stage_assignment');
+        if (!tool) {
+          feedback.textContent = 'Браузер ещё не предоставил инструмент stage_assignment';
+          return;
+        }
+        await modelContext.executeTool(tool, { request_id: request, volunteer_id: volunteer });
+      } catch (error) {
+        feedback.textContent = 'Вызов WebMCP завершился ошибкой: ' + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
