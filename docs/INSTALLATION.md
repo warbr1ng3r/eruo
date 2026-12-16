@@ -1,0 +1,55 @@
+# Install Eruo
+
+[Русский](INSTALLATION_ru.md) · [README](../README.md)
+
+Eruo needs an agent that can search the web and read and write files in the
+project. The `npx` installation method requires Node.js 22.20 or newer and Git.
+
+## Install from GitHub
+
+Open a terminal in the project where you want to use Eruo and run:
+
+```sh
+npx skills@1.11.0 add warbr1ng3r/eruo --skill eruo-explore eruo-strategy --copy
+```
+
+Select your agent when prompted. To specify it up front, add `--agent`
+followed by its identifier, such as `codex`. Add `-g` to install for all your
+projects. The default scope is the current project.
+
+## Install from a local checkout
+
+```sh
+git clone https://github.com/warbr1ng3r/eruo.git
+```
+
+From your target project, run the same installation command with the absolute
+path to the checkout in place of `warbr1ng3r/eruo`. To install by hand, copy
+the complete `skills/eruo-explore` and `skills/eruo-strategy` directories from
+the checkout into your agent's skill directory. Keep them side by side under the
+same parent directory so Strategy can open Explore.
+
+## Open a skill explicitly
+
+If your agent does not discover Eruo by name, give it the actual path and your
+task:
+
+> Read `/path/to/skills/eruo-strategy/SKILL.md` and follow its instructions.
+> Research this competition using the supplied brief: [link or text].
+
+Use the path to `eruo-explore/SKILL.md` when you only need the research.
+
+## Update and removal
+
+To update, rerun the installation command for the same scope and agent. If you
+installed by hand, update the checkout and copy both folders again. Keep a backup
+of any local edits before updating or removing copied folders.
+
+To remove both skills from the current project:
+
+```sh
+npx skills@1.11.0 remove eruo-explore eruo-strategy
+```
+
+Add `-g` to remove a global installation. If you installed by hand, remove
+the two folders you copied.
