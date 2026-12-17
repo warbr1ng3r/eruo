@@ -4,8 +4,8 @@
   <img alt="Eruo logo" src="docs/assets/brand/readme-light.svg" width="320" height="80">
 </picture>
 
-Eruo helps your agent research open-ended tasks, hackathons, and competitions.
-It reads the brief, studies theory, practical examples, and past winners,
+Eruo helps your agent find competitions, compare their tracks, and research
+open-ended tasks. It studies the brief, theory, and practical examples,
 then compares approaches against the task's criteria. Once you choose a
 direction, it writes a plan and updates it as you test your decisions.
 
@@ -18,19 +18,27 @@ Node.js 22.20 or newer and Git. The `-g` flag installs the skills for use
 across your projects.
 
 ```sh
-npx skills@1.11.0 add warbr1ng3r/eruo -g --skill eruo-explore eruo-strategy --copy
+npx skills@1.11.0 add warbr1ng3r/eruo -g --skill eruo-scout eruo-explore eruo-strategy --copy
 ```
 
 Open the project where the research should go. Try this prompt.
 
-> Use eruo-strategy. Research this competition and suggest several approaches.
-> Here are the rules: [link or brief].
+> Use eruo-scout. Find upcoming online hackathons for a team of two. We can
+> spend two weekends. Show me the shortlist so I can choose.
 
-Use `eruo-explore` for the research stage on its own. For project-local
-installation, manual setup, updates, or removal, see the
+Use `eruo-explore` to research a task or track. Use `eruo-strategy` to
+research it and compare approaches in one request. Strategy creates a plan
+once you choose a direction.
+For project-local installation, manual setup, updates, or removal, see the
 [installation guide](docs/INSTALLATION.md).
 
 ## Working with a project
+
+[Eruo Scout](skills/eruo-scout/SKILL.md) finds competitions and saves a
+`shortlist.md`. For a named event, it explains what each official track
+expects, sketches possible approaches, and gives its assessment in
+`tracks.md`. Select the tracks you want to research and ask Scout to
+hand them off to Explore.
 
 [Eruo Explore](skills/eruo-explore/SKILL.md) keeps detailed findings and
 sources in `evidence.md` and writes a readable summary in `dossier.md`.
