@@ -197,6 +197,25 @@ and former address as text with an availability note. Follow the current
 link and check that it opens v2. Repeat a completed extension with the
 same source and compare hashes to check for duplicate records.
 
+## Explore and Strategy — a partial save
+
+Use an open-ended task with an older saved investigation and a new source
+that changes a requirement. Ask for research and a plan in a specified
+folder. Reserve the `evidence.md` path with a directory, or make the
+original evidence file read-only for a refresh. Expect a blocker and a
+partial dossier with working links to the current primary sources. A
+requested comparison can appear provisionally in chat. Check that the
+folder has no new plan and that the older evidence stays intact.
+
+Repeat with only the dossier destination blocked. Expect the current
+evidence and plan to be saved and linked. If the destination contains a
+read-only dossier from the earlier investigation, verify that the chat
+presents the new findings and identifies the old dossier as outdated.
+Run the same request with both destinations writable as a control.
+With evidence still blocked, explicitly authorize a plan based directly on
+the verified primary sources. Check that the plan links those sources and
+records the unavailable evidence file.
+
 ## Strategy — changed prerequisites and late results
 
 In a scratch plan, make the first check depend on a verified requirement

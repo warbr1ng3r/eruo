@@ -123,13 +123,15 @@ takeaways, brief, findings by theme, instructive examples, and open
 questions. Link material claims with relative links such as
 `[details](evidence.md#e-017)`.
 
-Open both saved files and verify their identity and key cross-links.
-For a standalone research request, show the saved dossier in chat and
-link both files. For an extension, summarize what changed. For a combined
-request, send the calling stage the verified absolute paths as
-`evidence_path` and `dossier_path`, alongside the task identity and blockers.
-For several requested scopes, return each result with its own identity
-and paths. Report an unsuccessful save alongside any file that was saved
-and verified for that scope. Use relative links inside saved documents so
-a moved project still works. The calling stage presents each available
-dossier once.
+Verify each saved file's identity and key links. If the evidence save
+fails, preserve a useful dossier when its destination is writable. Mark it
+as a partial result and link the verified primary sources directly.
+For a standalone research request, present the findings in chat and link
+the files that were saved. For an extension, summarize what changed. For
+a combined request, pass `evidence_path` and `dossier_path` only for the
+current files successfully saved and verified for this request. Report
+each failed save with the attempted path and reason. Identify any earlier
+snapshot as historical. For several requested scopes, return each result
+with its own identity, paths and blockers. Use relative links inside saved
+documents so a moved project still works. The calling stage presents each
+current dossier once.

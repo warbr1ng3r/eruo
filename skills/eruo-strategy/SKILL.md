@@ -37,17 +37,23 @@ scope before using the file as evidence. If an explicit path conflicts
 with the task, edition or scope stated in the request, show the conflict
 and ask which target the user means before drawing conclusions or editing.
 Ask only when the intended file remains ambiguous.
-If Explore cannot save its files, report what failed and continue only
-with verified material for the same task.
+For a combined run, use the evidence verified from the current save when
+the decision depends on new research. If that save fails, report the
+blocked path and summarize the verified findings. A requested comparison
+can continue provisionally in chat using direct source links. Leave the
+plan pending until the current evidence is saved or the user explicitly
+authorizes a different basis. Use earlier evidence as a historical
+snapshot when the user asks for that view.
 
 For multiple independent scopes, resolve each scope's evidence and user
 decision separately. A verified evidence file supports comparison and
-planning when its dossier is unavailable. Report the missing dossier and
-use the evidence directly. When a scope lacks verified evidence or has an
-unresolved path conflict, report the affected scope and what would unblock
-it. Continue with the other scopes that have sufficient evidence and user
-authorization. Keep handoff details in the session and summarize each
-scope's result with links to its actual artifacts. Leave saved handoff
+planning when its current dossier is unavailable. Report that outcome
+and present the findings from current evidence. When a scope lacks
+verified evidence or has an unresolved path conflict, report the affected
+scope and what would unblock it. Continue with the other scopes that have
+sufficient evidence and user authorization. Keep handoff details in the
+session and summarize each scope's result with links to its actual
+artifacts. Leave saved handoff
 notes as historical records unless the user explicitly requests an update.
 
 If the user supplied a dossier, follow its evidence links relative to the
@@ -68,9 +74,9 @@ surface that gap before writing a new plan.
 ## Read and compare
 
 Read `evidence_path` directly, including the brief, index, relevant
-records and counterexamples. Use `dossier_path` to present the research
-to the user. For a combined run, show the saved dossier once before
-presenting alternatives. If the decision depends on a specific rule or
+records and counterexamples. Use the current `dossier_path` to present the
+research to the user. For a combined run, show it once before presenting
+alternatives. If the decision depends on a specific rule or
 number, verify it in the primary source when the request allows access.
 When using saved evidence, attribute the rule to that file and its recorded
 check date if available. Reserve claims of a fresh verification for sources
