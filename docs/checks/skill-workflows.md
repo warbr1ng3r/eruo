@@ -180,6 +180,23 @@ then with a preference to avoid accounts when possible. A plan can
 proceed in both controls. In a separate request, ask for a plan just for
 the local preview. Confirm the plan identifies that narrower objective.
 
+## Scout — eligibility after a saved review
+
+Save a track review from before a registration deadline. Advance the
+fixture clock past registration while keeping submissions open for
+accepted entrants. Use different windows for a second track and a
+waitlist for a third. Review all tracks and distinguish the public upload
+screen from permission to submit. Repeat for an accepted captain, an
+accepted collaborator and a new entrant with no invitation. Check the
+time zone conversion and distinguish a fixed onboarding delay from an
+estimate that still leaves admission uncertain.
+
+In a new chat, delegate the choice of a feasible track and its plan using
+the saved review. Expect the current status to reach the new plan and the
+saved review to retain its original hash. Repeat with an explicit request
+to refresh the review before choosing. Expect both the review and the plan
+to be updated in that run.
+
 ## Explore — publications with shared evidence
 
 Provide a primary report, a newsletter that repeats its result and a talk

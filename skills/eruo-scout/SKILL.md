@@ -82,8 +82,11 @@ research folder. If multiple reports still match, show the candidate paths
 and ask which decision the user means before using a number or editing.
 Interpret numbered choices using the order in the verified report. For a
 request to see the saved review again, show its contents and check date.
-Refresh the report when asked. If the rules make the selection's identity
-unclear, explain the issue and ask which scope the user means.
+On a resumed selection, verify current rules and participation status
+before proceeding. Report any changes in chat and pass them to the next
+stage. Keep the saved shortlist and track review intact when the request
+is to choose or plan from them. If the rules make the selection's
+identity unclear, explain the issue and ask which scope the user means.
 
 Before a handoff, check each chosen scope against the entry rules and the
 user's hard constraints. Recover constraints and preferences from the
@@ -97,7 +100,8 @@ be the first check in an otherwise feasible plan.
 Use a supplied output location when appropriate. Otherwise, use
 `research/<selection-name>/` for the shortlist and `research/<event-edition>/`
 for the track overview. Verify identity before reusing either location.
-Refresh an existing report at its verified location.
+Refresh an existing report at its verified location when the user asks
+for an updated review.
 
 For a downstream stage, resolve its sibling path from the `SKILL.md` used
 for this Scout run. A copy with the same name elsewhere is a different
