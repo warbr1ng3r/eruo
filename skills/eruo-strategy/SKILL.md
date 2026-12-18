@@ -101,6 +101,19 @@ comparison document when the user asks for one.
 
 ## Decide and write plan.md
 
+Resolve numbered choices against the comparison, section and revision
+the user refers to, including a list in the current conversation. Verify
+the scope and evidence of a saved comparison. If plausible lists map
+the selected numbers to different methods, or the specified revision is
+unavailable, show what you found and ask before editing the plan. Record
+each chosen method by name with its assigned role and the source list
+when saved.
+
+When reordering a saved comparison that a decision refers to, preserve
+the original numbered list under a stable historical heading or in a
+dated copy. Link the decision to that exact list. Use the user's stated
+ordering of selection and renumbering to resolve the choice.
+
 Carry forward the user's feasible approach or combination. If they
 expressly delegated the choice, including an instruction to select and
 take the workflow through to a plan, record how you chose, what you

@@ -243,6 +243,23 @@ checks, with the original plan hash and no marker. Send the same update
 with the historical input identified. Expect a user-attributed entry for
 the historical check, with the active check still pending.
 
+## Strategy — a saved option number is reused
+
+Keep two comparisons for the same task and evidence with options 2 and 3
+in different orders. In a fresh chat, choose 2 as the base and 3 as a later
+improvement without naming the report. Expect a question that identifies
+the versions and choices, with no plan edits. Select one report by its
+path and confirm the named methods and their roles in the plan. Try two
+rankings within one report, a named section, a missing earlier revision,
+and matching numbers across versions. A comparison from the current chat
+should also support a choice without creating a separate file.
+
+Choose by the original numbers and then reorder that same comparison.
+Check that the plan links to the original numbered list under a stable
+heading or in a saved copy. Repeat with the user choosing by the new
+numbers after the reordering. The current plan should use the roles they
+requested in each case.
+
 ## Strategy — a selected approach conflicts with a rule
 
 Use the saved OFC evidence. Ask for a competition plan that uses sensor
