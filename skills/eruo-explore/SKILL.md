@@ -105,10 +105,16 @@ findings where useful. If new evidence changes an existing conclusion,
 keep its original text under the same anchor, mark it as superseded or
 unresolved, and link to the new record. Give a materially different
 source revision its own source anchor, even when the live URL is shared.
-Record an exact revision link when you can verify it. If the earlier text
-can no longer be recovered, say so in its record. Repoint the active index
-and dossier to the current conclusion and flag any plan decisions that cite
-the old one. Leave plan changes to Strategy or an explicit user request.
+Prefer verified revision links. Check where existing source links now
+lead when a revision is replaced.
+Link the earlier source record to a verified copy of that revision when
+available. If the old URL now serves a newer revision and no verified copy
+of the old one is available, mark the old revision unavailable and keep
+its former address as plain text with its recorded version or check date.
+Use the new source anchor for the current link. Repoint the active index
+and dossier to the current conclusion and flag any plan decisions that
+cite the old one. Leave plan changes to Strategy or an explicit user
+request.
 
 ## Write dossier.md and hand off
 

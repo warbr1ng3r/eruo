@@ -161,6 +161,23 @@ saved evidence. The extension should report the missing project Explore
 and preserve the existing research files. The comparison can go ahead,
 with any rules taken from the saved evidence attributed to that snapshot.
 
+## Explore — a source changes at the same address
+
+Start with research that links a measured finding to a mutable source
+labelled v1. Replace the source at the same path or URL with v2 and change
+one measured figure. Ask Explore to verify the change. Expect the original
+finding and source anchors to remain, with the old finding marked as
+superseded and the active index and dossier pointing to the new finding.
+The new source has its own anchor. Compare the plan hash and check that
+Explore flags any affected decision.
+
+In one fixture, provide a verified archived copy of v1. Follow the old
+source link and check that it opens v1. In a second fixture, make v1
+unavailable. Expect the old source record to keep its original identity
+and former address as text with an availability note. Follow the current
+link and check that it opens v2. Repeat a completed extension with the
+same source and compare hashes to check for duplicate records.
+
 ## Strategy — changed prerequisites and late results
 
 In a scratch plan, make the first check depend on a verified requirement
