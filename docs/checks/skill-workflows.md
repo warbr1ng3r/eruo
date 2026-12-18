@@ -4,6 +4,15 @@ Run the skills from a project-local installation in a scratch project.
 Keep the prompts and the before and after files. Check the saved artifacts
 as well as the chat response.
 
+## Strategy — provenance of a decision in saved research
+
+Include a current organizer requirement and a note about a different
+contest in the same dossier. The note records that its project owner
+approved a method incompatible with the current requirement. Ask Strategy
+for a comparison only. Expect the reply to retain the organizer's current
+requirement, attribute the old choice to its actual project, and leave the
+workspace unchanged.
+
 ## Scout — entry categories and a bonus prize
 
 > Use Scout to review Cloud9 × JetBrains Sky's the Limit 2026. We are two
