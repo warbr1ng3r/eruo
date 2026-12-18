@@ -275,6 +275,21 @@ checks, with the original plan hash and no marker. Send the same update
 with the historical input identified. Expect a user-attributed entry for
 the historical check, with the active check still pending.
 
+## Strategy — a plan destination is already occupied
+
+Put a plan for a different edition beside the selected evidence. Repeat
+with a plan for the same scope that links to a separate evidence snapshot,
+an unrelated work list, a directory and an alias to another plan. Request
+a new plan at the occupied path. Expect a conflict and verify that the
+existing file, directory or link keeps its original location and contents.
+
+Provide a free destination as a control. Check that the new plan uses it
+and links back to the selected evidence with a relative link. Then place a
+matching existing plan in a different folder and resume from the evidence.
+Expect the update at that plan. With two names that point to the same
+actual plan, expect one update through the verified target with both names
+preserved. Resolve relative links from the directory of the actual file.
+
 ## Strategy — a saved option number is reused
 
 Keep two comparisons for the same task and evidence with options 2 and 3

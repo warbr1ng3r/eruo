@@ -62,14 +62,16 @@ dossier and verify the evidence's task, edition and scope before comparing.
 On resumption, locate `plan.md` by the explicit path or a unique match
 for the task, edition and scope in the current project. Inspect document
 contents, including work saved outside the default research location.
-Follow the evidence link relative to the plan and verify the target's
-identity. Prefer that verified link over nearby files with similar names.
-If the user selected evidence instead, find the existing plan that links
-to that exact file and verify its scope. If candidates are still ambiguous,
-show the paths and ask the user to choose before editing. If an evidence
-link is missing or invalid, use only a uniquely verified match and flag
-the gap or repair. If a request to resume refers to a plan you cannot find,
-surface that gap before writing a new plan.
+Resolve symbolic links to the actual plan, treating aliases as one
+candidate. Follow evidence links relative to the actual plan's location
+and verify the target. If the user selected evidence instead, find the
+plan that links to that exact file and verify its scope. A valid link to
+another evidence snapshot identifies a separate plan even when the name
+and scope match. If candidates are still ambiguous, show the paths and ask
+the user to choose before editing. If a link is missing or invalid, use
+only a uniquely verified match and flag the gap or repair. If a request
+to resume refers to a plan you cannot find, surface that gap before
+writing a new plan.
 
 ## Read and compare
 
@@ -133,10 +135,18 @@ A conditional plan or local diagnostic for an incompatible approach
 requires an explicit request for that scope. Treat an unresolved
 prerequisite as a first check when the approach is otherwise feasible.
 
-Write a new `plan.md` beside the actual `evidence.md`. Use a relative link
-to the evidence and record the edition, scope and decision ownership.
-For an existing plan, edit the verified file in place, including when
-it lives in a separate folder. Keep its existing history and user edits.
+Use the requested destination for a new plan, or `plan.md` beside the
+actual `evidence.md` by default. Check whether the destination is occupied
+before writing. An unrelated or unidentified file, directory or symbolic
+link stays in place. If the default is occupied and placement is flexible,
+choose an unused `plan.md` in an authorized folder for the scope. If the
+user required the occupied path and gave no alternative, report the
+conflict and ask for another destination. Moving or replacing the existing
+artifact requires explicit authorization.
+
+For an existing plan, edit the verified file in place and preserve any
+aliases. Keep its history and user edits. Use a relative evidence link and
+record the edition, scope and decision ownership.
 By default, write a separate plan for each independent scope with a chosen
 or delegated approach. A combined entry keeps one plan for all required
 components.
