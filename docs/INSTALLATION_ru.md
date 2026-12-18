@@ -17,6 +17,17 @@ npx skills@1.11.0 add warbr1ng3r/eruo --skill eruo-scout eruo-explore eruo-strat
 добавь `--agent` и идентификатор агента, например `codex`. Для установки во все
 свои проекты добавь `-g`. По умолчанию скиллы устанавливаются в текущий проект.
 
+Чтобы повторить проверку или остаться на конкретном [релизе](https://github.com/warbr1ng3r/eruo/tags),
+добавь его тег к имени репозитория. Например:
+
+```sh
+npx skills@1.11.0 add warbr1ng3r/eruo@v1.1.0 --skill eruo-scout eruo-explore eruo-strategy --copy
+```
+
+Для переустановки той же версии оставь тег прежним. Для смены версии
+укажи другой тег. Команда без тега берёт скиллы из ветки репозитория по
+умолчанию. [Справка установщика](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#source-formats).
+
 ## Установка из локальной копии
 
 ```sh

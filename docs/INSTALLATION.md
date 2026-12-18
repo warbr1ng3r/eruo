@@ -17,6 +17,17 @@ Select your agent when prompted. To specify it up front, add `--agent`
 followed by its identifier, such as `codex`. Add `-g` to install for all your
 projects. The default scope is the current project.
 
+To reproduce a run or stay on a specific [release tag](https://github.com/warbr1ng3r/eruo/tags),
+append the tag to the repository name. For example:
+
+```sh
+npx skills@1.11.0 add warbr1ng3r/eruo@v1.1.0 --skill eruo-scout eruo-explore eruo-strategy --copy
+```
+
+Use the same tag to reinstall that version, or specify another tag to
+switch versions. The untagged command follows the repository's default
+branch. See the [installer reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#source-formats).
+
 ## Install from a local checkout
 
 ```sh
