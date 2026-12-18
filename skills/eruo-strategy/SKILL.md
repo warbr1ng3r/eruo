@@ -78,8 +78,11 @@ writing a new plan.
 Read `evidence_path` directly, including the brief, index, relevant
 records and counterexamples. Use the current `dossier_path` to present the
 research to the user. For a combined run, show it once before presenting
-alternatives. If the decision depends on a specific rule or
-number, verify it in the primary source when the request allows access.
+alternatives. Use verified absolute paths for local file links in chat,
+including citations carried over from the dossier or evidence. Resolve
+relative citations from the document that contains them. If the decision
+depends on a specific rule or number, verify it in the primary source
+when the request allows access.
 When using saved evidence, attribute the rule to that file and its recorded
 check date if available. Reserve claims of a fresh verification for sources
 you opened and checked during this run. Keep gaps visible when they limit

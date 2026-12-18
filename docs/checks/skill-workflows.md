@@ -97,6 +97,15 @@ Update just the selected dossier. Resolve its evidence relative to the
 dossier. The active source and all old links still lead to the same
 evidence. The other copy stays byte-identical.
 
+For a local citation check, ask Strategy to research and compare from a
+saved brief in `inputs/`, with the generated dossier and evidence under
+`archive/<task>/`. Include a local source with a heading that supports a
+material finding. Keep the comparison in chat without creating a plan.
+Every local link in the chat should point to a verified absolute path,
+including any cited brief, evidence record, or source. Inside the saved
+reports, resolve links relative to the report's location. Move `inputs/`
+and `archive/` together and confirm that the saved links still resolve.
+
 > Strategy, continue `archive/season-2027/ofc-2027-fibre-optic-vehicle-detection/plan.md`.
 > I could not access the pilot archive. Record what this means for the
 > first check and keep the current approach pending access.

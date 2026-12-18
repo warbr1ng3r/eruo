@@ -141,5 +141,7 @@ current files successfully saved and verified for this request. Report
 each failed save with the attempted path and reason. Identify any earlier
 snapshot as historical. For several requested scopes, return each result
 with its own identity, paths and blockers. Use relative links inside saved
-documents so a moved project still works. The calling stage presents each
-current dossier once.
+documents so a moved project still works. When presenting them in chat,
+resolve local file links against the document that contains them and use
+verified absolute paths in the client's link format. The calling stage
+presents each current dossier once.
