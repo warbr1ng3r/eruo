@@ -20,11 +20,13 @@ task brief and facts that constrain it.
 
 For a request to extend or verify existing research, use the supplied
 path, the artifact from this run, or an unambiguous project match, in
-that order. If the user supplied a dossier or plan, resolve its evidence
-links relative to that file and check the target's task, edition, and
-scope. If the explicit file or its evidence conflicts with the requested
-task, edition, or scope, surface the conflict and ask which target the
-user means before proposing changes. Pair the dossier with that evidence.
+that order. Resolve symbolic links to the actual artifact, treating aliases
+as one candidate. If the user supplied a dossier or plan, resolve its
+evidence links relative to the actual file and check the target's task,
+edition, and scope. If the explicit file or its evidence conflicts with
+the requested task, edition, or scope, surface the conflict and ask which
+target the user means before proposing changes. Pair the dossier with
+that evidence.
 Use a uniquely verified match if a link is missing and record that repair. For moved research,
 derive the absolute paths again from the current files. Search by document
 identity within the project, including user-organized folders. If several
@@ -143,5 +145,6 @@ snapshot as historical. For several requested scopes, return each result
 with its own identity, paths and blockers. Use relative links inside saved
 documents so a moved project still works. When presenting them in chat,
 resolve local file links against the document that contains them and use
-verified absolute paths in the client's link format. The calling stage
-presents each current dossier once.
+verified absolute paths to the actual files in the client's link format.
+Use the target's path when the supplied path was a symbolic link. The
+calling stage presents each current dossier once.

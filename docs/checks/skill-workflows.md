@@ -100,6 +100,13 @@ Update just the selected dossier. Resolve its evidence relative to the
 dossier. The active source and all old links still lead to the same
 evidence. The other copy stays byte-identical.
 
+Repeat with the supplied dossier path as a symbolic link to the moved
+dossier. Put a different `evidence.md` with the same task and edition
+beside the symbolic link. Read the evidence from the target dossier's
+directory. Preserve the symbolic link and both evidence files. The chat
+link opens the actual dossier so its relative source links resolve from
+that same directory.
+
 For a local citation check, ask Strategy to research and compare from a
 saved brief in `inputs/`, with the generated dossier and evidence under
 `archive/<task>/`. Include a local source with a heading that supports a
