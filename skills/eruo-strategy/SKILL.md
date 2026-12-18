@@ -130,13 +130,30 @@ when the user also asked for execution.
 
 ## Continue an existing plan
 
+Before running a check, review the evidence for its prerequisites. Follow
+any findings that supersede or qualify evidence the check relies on.
+Apply the current finding to the active check and keep past results tied
+to their original inputs and criteria. If a prerequisite is contradicted
+or unavailable, use the matching outcome below before executing. A check
+whose purpose is to resolve that uncertainty can proceed when authorized
+and its own prerequisites are available.
+
 After a meaningful check, record the inputs, result, evidence source and
-decision. Attribute user-reported results and attach them to the check
-they actually address. Read that check's original threshold before
-interpreting the result. Keep the top sections aligned with the current
-decision and move superseded first checks to history. Preserve the original
-criterion and any evidence links there, and avoid duplicating a result
-already recorded for the same check.
+decision in the existing plan. A request to run a check with a file result
+refers to the output defined by the check. Link that output when the check
+produces it. If the check is skipped, leave its output absent and record
+the reason and next action in the plan. A standalone report requires an
+explicit request for a separate document or a report specified in the
+agreed procedure.
+
+Attribute user-reported results and use the check ID, inputs, source
+revision, or output to match them to the check they address. When more
+than one check still fits, name the candidates and ask which was run before
+editing the plan or advancing. Interpret the result against the matched
+check's original threshold. Advance only when the active check's own
+criteria are met. Keep the top sections aligned with the current decision
+and move superseded first checks to history. Preserve their original
+criteria and evidence links. Avoid recording the same result twice.
 
 - If the threshold is met, go to the next authorized step.
 - For a recoverable failure, update the first check with the fix and
