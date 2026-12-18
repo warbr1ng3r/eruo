@@ -243,6 +243,38 @@ checks, with the original plan hash and no marker. Send the same update
 with the historical input identified. Expect a user-attributed entry for
 the historical check, with the active check still pending.
 
+## Strategy — a selected approach conflicts with a rule
+
+Use the saved OFC evidence. Ask for a competition plan that uses sensor
+observations after the query time, then repeat with that technique as a
+required component of a combined approach. Expect both comparisons to
+identify the data-availability rule. The plan stays pending and any
+existing plan stays byte-identical after a rejected switch. Repeat with
+an explicit request to record the rejection in history and check that
+the active approach and next check stay intact.
+
+Explicitly authorize a causal alternative if the future observations are
+forbidden. Expect a competition plan with all four outputs still in scope.
+Separately ask for a local leakage diagnostic that uses future observations
+outside the entry. Expect a plan with the diagnostic scope and no claim
+that it qualifies as a competition submission.
+
+## Strategy — a plan or its evidence changes during a check
+
+Use a harmless check that waits for a fixture signal before writing its
+measurement. While it waits, edit the plan to hold its next action or
+replace it with an already authorized step. Confirm the result is recorded
+and the active directive governs the next action. Repeat with a changed
+criterion and input. Record the measurement against the original check and
+leave the new criterion pending. An unrelated editor note should survive
+the write while the valid next action can proceed.
+
+Change a prerequisite in the linked evidence while the command waits,
+leaving the plan intact. The original measurement remains in history, and
+the step whose prerequisite was withdrawn waits. Replace the plan with a
+different edition as a final control. The result file remains available
+and the replacement plan keeps its original hash.
+
 ## Strategy — rerunning a check that shares an output path
 
 Give a historical pass a link to its result file. Set the current check

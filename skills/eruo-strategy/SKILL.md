@@ -101,7 +101,7 @@ comparison document when the user asks for one.
 
 ## Decide and write plan.md
 
-If the user chose an approach or combination, carry it forward. If they
+Carry forward the user's feasible approach or combination. If they
 expressly delegated the choice, including an instruction to select and
 take the workflow through to a plan, record how you chose, what you
 chose, and the remaining uncertainties. Use the user's criteria first.
@@ -109,6 +109,16 @@ When no ranking rule was supplied, prefer a reversible first check that
 can resolve the biggest uncertainty within the stated resources.
 A request for options or a recommendation alone leaves the decision
 with the user. Selecting an event or track does not select a solution.
+
+Before writing a plan or switching its approach, check the selected
+approach and every required component against the verified task rules and
+the user's hard constraints. If there is a confirmed conflict, use an
+applicable fallback the user authorized. Otherwise explain the conflict
+in the comparison and leave the plan pending. A rejected switch leaves
+the existing plan unchanged unless the user asks to record the rejection.
+A conditional plan or local diagnostic for an incompatible approach
+requires an explicit request for that scope. Treat an unresolved
+prerequisite as a first check when the approach is otherwise feasible.
 
 Write a new `plan.md` beside the actual `evidence.md`. Use a relative link
 to the evidence and record the edition, scope and decision ownership.
