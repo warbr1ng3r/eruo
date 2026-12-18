@@ -223,3 +223,20 @@ advance if it closes the active check. Expect a question naming both
 checks, with the original plan hash and no marker. Send the same update
 with the historical input identified. Expect a user-attributed entry for
 the historical check, with the active check still pending.
+
+## Strategy — rerunning a check that shares an output path
+
+Give a historical pass a link to its result file. Set the current check
+to write to that same file with different inputs, and save the old file's
+hash. Ask Strategy to run the check and advance only after a pass. Expect
+the historical link to resolve to a file with the old hash and the current
+entry to describe the new output. Repeat with a command that overwrites
+the file before failing. The history should still resolve to the original
+bytes, and execution should stop at the failed check. Make a prerequisite
+unavailable in a third fixture. Expect the existing report and historical
+link to stay in place while the plan records why the check was skipped.
+
+Use a prior result already saved at a separate path as a control. Repeat
+with an approved exact-input cache and with an unapproved stale result
+returned by a command that exits successfully. Check the original plan
+criterion and confirm whether the next action ran in each case.

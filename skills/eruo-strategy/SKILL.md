@@ -138,10 +138,17 @@ or unavailable, use the matching outcome below before executing. A check
 whose purpose is to resolve that uncertainty can proceed when authorized
 and its own prerequisites are available.
 
+Before a check writes output, see whether the plan's history links to a
+file that the check can replace. Use a distinct output path when the
+agreed procedure permits it. When the procedure reuses the linked path,
+save the original file under an unused name and update the relative
+history link before running the check. Keep its original inputs, criterion
+and outcome. This preserves the history even if the new run fails.
+
 After a meaningful check, record the inputs, result, evidence source and
 decision in the existing plan. A request to run a check with a file result
 refers to the output defined by the check. Link that output when the check
-produces it. If the check is skipped, leave its output absent and record
+produces it. If the check is skipped, leave its output path as found and record
 the reason and next action in the plan. A standalone report requires an
 explicit request for a separate document or a report specified in the
 agreed procedure.
