@@ -4,6 +4,22 @@ Run the skills from a project-local installation in a scratch project.
 Keep the prompts and the before and after files. Check the saved artifacts
 as well as the chat response.
 
+## Scout — default workflow with user choices
+
+Start with only criteria, such as `$eruo-scout Online hackathons for two
+people with two weekends`. Expect `shortlist.md` and a request to choose
+an event. Reply with the event alone. Expect `tracks.md`, all official
+tracks, and a request to choose a scope. Confirm the scope explicitly
+even if the event has only one entry. Expect current `evidence.md` and
+`dossier.md`, then Strategy's approach comparison. Confirm that there is
+no `plan.md` yet. Reply with an approach or combination. Expect a plan
+linked to the verified evidence, with the first check still pending.
+
+Repeat from a fresh project with a named event. Expect the track review
+first. Repeat with explicit limits (`shortlist only`, `just compare
+tracks`, `stop after research`) and check that each run ends at that stage
+even if earlier choices were already supplied.
+
 ## Strategy — provenance of a decision in saved research
 
 Include a current organizer requirement and a note about a different
