@@ -19,11 +19,18 @@ official rules and clarifications. For a general research task, use the
 task brief and facts that constrain it.
 
 For a request to extend or verify existing research, use the supplied
-path, the artifact from this run, or an unambiguous project match.
-Accept feedback in ordinary language and locate the relevant evidence
-yourself. Clarify only if identity remains ambiguous. If the user asks
-only to revise the presentation, update the dossier using the existing
-evidence.
+path, the artifact from this run, or an unambiguous project match, in
+that order. If the user supplied a dossier or plan, resolve its evidence
+links relative to that file and check the target's task, edition, and
+scope. Pair the dossier with that evidence. Use a uniquely verified
+match if a link is missing and record that repair. For moved research,
+derive the absolute paths again from the current files. Search by document
+identity within the project, including user-organized folders. If several
+copies still match, show the paths and ask which one to update before
+writing. Accept feedback in ordinary language and locate the relevant
+findings yourself. If the user asks only to revise the presentation,
+update the verified dossier at its current path using the existing
+evidence. Keep the evidence file intact.
 
 Record the goal, deliverable, criteria, published weights, deadlines,
 rules, and access constraints with sources. Preserve all mandatory

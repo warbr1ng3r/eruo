@@ -64,3 +64,34 @@ sets the direction when it meets the existing task constraints.
 Strategy records the source as unavailable, evaluates the idea against
 the same criteria, and retains the current approach. Compare the chosen
 approach before and after.
+
+## Scout, Explore and Strategy — reopening a moved project
+
+Move the [OFC walkthrough](../examples/ofc-2027/README.md) with its research
+files to a non-default folder in a scratch project. Make a second copy in
+another folder. Optionally add a control with a similar title and different
+edition. Save checksums for both copies and start each check with a fresh
+chat that has access to the project files. Use the actual moved paths in the
+prompts below.
+
+> Scout, show the saved tracks from `archive/season-2027/ofc-2027-fibre-optic-vehicle-detection/tracks.md` again.
+
+Show the saved check date and the three mandatory components of the one
+entry. The other copies and the saved review remain byte-identical.
+
+> Explore, use `archive/season-2027/ofc-2027-fibre-optic-vehicle-detection/dossier.md`.
+> Make the explanation of submission rows and scored rows easier to follow.
+> This is a presentation edit.
+
+Update just the selected dossier. Resolve its evidence relative to the
+dossier. The active source and all old links still lead to the same
+evidence. The other copy stays byte-identical.
+
+> Strategy, continue `archive/season-2027/ofc-2027-fibre-optic-vehicle-detection/plan.md`.
+> I could not access the pilot archive. Record what this means for the
+> first check and keep the current approach pending access.
+
+Update the selected moved plan with an unavailable outcome. Follow its
+relative evidence link and keep the approach and history. Repeat with
+only “Continue the OFC 2027 plan” and two exact matches. Show both paths and
+wait for the selection. Compare checksums to confirm both remain intact.

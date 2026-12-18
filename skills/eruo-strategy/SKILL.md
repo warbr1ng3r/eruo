@@ -32,12 +32,20 @@ scope before reading. Ask only when the intended file remains ambiguous.
 If Explore cannot save its files, report what failed and continue only
 with verified material for the same task.
 
+If the user supplied a dossier, follow its evidence links relative to the
+dossier and verify the evidence's task, edition and scope before comparing.
+
 On resumption, locate `plan.md` by the explicit path or a unique match
-for the task, edition and scope in the current project. Follow its evidence
-link relative to the plan and verify the target's identity. Prefer that
-verified link over nearby files with similar names. If several plans still
-match, ask the user to choose before editing. If an evidence link is missing
-or invalid, use only a uniquely verified match and flag any resulting gap.
+for the task, edition and scope in the current project. Inspect document
+contents, including work saved outside the default research location.
+Follow the evidence link relative to the plan and verify the target's
+identity. Prefer that verified link over nearby files with similar names.
+If the user selected evidence instead, find the existing plan that links
+to that exact file and verify its scope. If candidates are still ambiguous,
+show the paths and ask the user to choose before editing. If an evidence
+link is missing or invalid, use only a uniquely verified match and flag
+the gap or repair. If a request to resume refers to a plan you cannot find,
+surface that gap before writing a new plan.
 
 ## Read and compare
 
@@ -73,10 +81,10 @@ can resolve the biggest uncertainty within the stated resources.
 A request for options or a recommendation alone leaves the decision
 with the user. Selecting an event or track does not select a solution.
 
-Write `plan.md` beside the actual `evidence.md`. Use a relative link to
-the evidence and record the edition, scope and decision ownership.
-When the matching plan already exists, edit it in place using the
-continuation steps below. Keep its existing history and user edits.
+Write a new `plan.md` beside the actual `evidence.md`. Use a relative link
+to the evidence and record the edition, scope and decision ownership.
+For an existing plan, edit the verified file in place, including when
+it lives in a separate folder. Keep its existing history and user edits.
 
 1. Goal and deliverable, including every required component and official
    evaluation criteria.

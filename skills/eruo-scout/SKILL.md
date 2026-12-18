@@ -72,9 +72,23 @@ behind a reversible choice. Otherwise, stop at the current decision and
 invite the user to choose. A request to rank or recommend alone leaves
 the choice with the user.
 
+When resuming a saved selection, open the user-specified report or a
+verified report from this run. Otherwise find the saved `shortlist.md`
+or `tracks.md` in the project by its contents, including the edition and
+the decision being resumed. There may be valid reports outside the default
+research folder. If multiple reports still match, show the candidate paths
+and ask which decision the user means before using a number or editing.
+Interpret numbered choices using the order in the verified report. For a
+request to see the saved review again, show its contents and check date.
+Refresh the report when asked, and recheck the selected scope against the
+rules before starting research. If the current rules invalidate the
+selection or make its identity unclear, explain why and ask the user
+to choose again.
+
 Use a supplied output location when appropriate. Otherwise, use
 `research/<selection-name>/` for the shortlist and `research/<event-edition>/`
 for the track overview. Verify identity before reusing either location.
+Refresh an existing report at its verified location.
 
 When the user authorizes research on a selected scope, open
 `../eruo-explore/SKILL.md` from the Scout installation. Pass:
