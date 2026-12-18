@@ -62,6 +62,12 @@ separate evidence. For reported measurements, record the metric and
 comparison conditions. For video evidence, include a verified timestamp
 when available.
 
+For a decision-changing claim, link the exact supporting section, table,
+page, or timestamp when available. Record the version or the date you
+checked a mutable source. Compare evidence on both sides when they
+disagree and explain the practical effect on the criterion. A link you
+can open is only evidence for a claim when the linked material supports it.
+
 Finish when each decisive criterion has supporting evidence or a
 documented gap, and each direction has a coverage entry with findings,
 limitations, or a reason it does not apply. If necessary information is
@@ -87,7 +93,13 @@ Use stable headings `### c-01`, `### e-017`, and `### s-008` for criteria,
 evidence, and sources. Put a readable title below each heading. Link
 each record to its criteria, sources, applicability limits, and related
 findings where useful. If new evidence changes an existing conclusion,
-mark the change and link the old and new records.
+keep its original text under the same anchor, mark it as superseded or
+unresolved, and link to the new record. Give a materially different
+source revision its own source anchor, even when the live URL is shared.
+Record an exact revision link when you can verify it. If the earlier text
+can no longer be recovered, say so in its record. Repoint the active index
+and dossier to the current conclusion and flag any plan decisions that cite
+the old one. Leave plan changes to Strategy or an explicit user request.
 
 ## Write dossier.md and hand off
 

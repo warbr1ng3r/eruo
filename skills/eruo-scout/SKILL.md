@@ -54,6 +54,14 @@ between official pages with both links. Write a dated `tracks.md` per
 event, then summarize every entry choice and consequential component in
 chat. Check the chat inventory against the file.
 
+When a user asks if choices can be combined, distinguish what one entry
+can include, what one entrant can submit, and what one entry can win.
+Use the applicable rules for each answer. Separate
+mandatory requirements from optional blueprints and bonus entries. If
+the overview sounds stricter than the rules, cite the controlling clause
+and explain the practical consequence. If applicability remains unclear,
+name the affected choice and carry the question into the research handoff.
+
 ## Choose a scope and hand it off
 
 If the user supplied a choice, use it after checking compatibility with

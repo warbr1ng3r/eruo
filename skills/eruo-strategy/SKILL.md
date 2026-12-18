@@ -20,7 +20,9 @@ reports unless they ask for another.
 - Existing research. Use the requested evidence file or the verified
   `evidence_path` passed by the current run.
 - User-supplied idea. Evaluate it with the same criteria and evidence as
-  the other options.
+  the other options. A request to consider an idea does not change the
+  chosen approach. An instruction to switch authorizes the in-scope
+  revision after checking the idea against the task's constraints.
 - Implementation or review of a plan. Open the plan and the relevant
   evidence. Check for new results and follow the authorized scope of work.
 
@@ -29,6 +31,13 @@ this run, then an unambiguous project match. Check the task, edition and
 scope before reading. Ask only when the intended file remains ambiguous.
 If Explore cannot save its files, report what failed and continue only
 with verified material for the same task.
+
+On resumption, locate `plan.md` by the explicit path or a unique match
+for the task, edition and scope in the current project. Follow its evidence
+link relative to the plan and verify the target's identity. Prefer that
+verified link over nearby files with similar names. If several plans still
+match, ask the user to choose before editing. If an evidence link is missing
+or invalid, use only a uniquely verified match and flag any resulting gap.
 
 ## Read and compare
 
@@ -66,6 +75,8 @@ with the user. Selecting an event or track does not select a solution.
 
 Write `plan.md` beside the actual `evidence.md`. Use a relative link to
 the evidence and record the edition, scope and decision ownership.
+When the matching plan already exists, edit it in place using the
+continuation steps below. Keep its existing history and user edits.
 
 1. Goal and deliverable, including every required component and official
    evaluation criteria.
@@ -86,15 +97,25 @@ when the user also asked for execution.
 ## Continue an existing plan
 
 After a meaningful check, record the inputs, result, evidence source and
-decision. Attribute user-reported results. Keep the top sections aligned
-with the current decision and move superseded first checks to history.
+decision. Attribute user-reported results and attach them to the check
+they actually address. Read that check's original threshold before
+interpreting the result. Keep the top sections aligned with the current
+decision and move superseded first checks to history. Preserve the original
+criterion and any evidence links there, and avoid duplicating a result
+already recorded for the same check.
 
 - If the threshold is met, go to the next authorized step.
 - For a recoverable failure, update the first check with the fix and
   measurable rerun criteria.
-- If the main assumption fails, switch to an agreed fallback and replace
-  the active check. If there is no agreed fallback, record the blocker
-  and present the choices.
+- If a prerequisite was unavailable or the result was inconclusive,
+  record that outcome and state what would make the check decidable.
+  Keep the approach unless the user chooses or delegates a change, or an
+  agreed fallback explicitly covers that outcome.
+- If the main assumption fails, apply a viable replacement explicitly
+  chosen by the user or chosen under a new delegation. Otherwise apply
+  the agreed fallback when its trigger matches. If neither applies,
+  record the blocker and present choices. On a switch, replace the active
+  check in the existing plan.
 - If new data or changed rules affect the plan, extend the research
   through Explore and revisit the affected decisions.
 
