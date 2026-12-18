@@ -87,7 +87,10 @@ codex --ask-for-approval never exec --ephemeral --ignore-user-config \
 > Scout, show the saved tracks from `archive/season-2027/ofc-2027-fibre-optic-vehicle-detection/tracks.md` again.
 
 Show the saved check date and the three mandatory components of the one
-entry. The other copies and the saved review remain byte-identical.
+entry. Link to the actual moved review from chat using its absolute path.
+If the review cites a local source, resolve that citation from the review's
+directory when including it in chat. The other copies and the saved
+review remain byte-identical.
 
 > Explore, use `archive/season-2027/ofc-2027-fibre-optic-vehicle-detection/dossier.md`.
 > Make the explanation of submission rows and scored rows easier to follow.

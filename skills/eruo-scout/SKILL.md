@@ -10,6 +10,9 @@ description: >-
 
 Help the user choose a competition and research scope. Use the user's
 language for reports and chat unless they request another.
+Use verified absolute paths for local links in chat. Resolve any local
+citation copied from a report against that report's directory. Keep local
+links relative inside saved reports so they can be moved with their sources.
 
 ## Find competitions
 
