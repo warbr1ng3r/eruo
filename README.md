@@ -28,7 +28,7 @@ Open the project where the research should go. Try this prompt.
 
 Use `eruo-explore` to research a task or track. Use `eruo-strategy` to
 research it and compare approaches in one request. Strategy creates a plan
-once you choose a direction.
+once you choose a direction or delegate that choice.
 For project-local installation, manual setup, updates, or removal, see the
 [installation guide](docs/INSTALLATION.md).
 
@@ -39,6 +39,13 @@ For project-local installation, manual setup, updates, or removal, see the
 expects, sketches possible approaches, and gives its assessment in
 `tracks.md`. Select the tracks you want to research and ask Scout to
 hand them off to Explore.
+
+To run the whole workflow in one request, delegate both decisions explicitly.
+
+> Use eruo-scout to shortlist real competitions with public rules and a
+> measurable first check. Pick one event and its research scope. Continue
+> with eruo-explore and eruo-strategy, choose a reversible starting approach,
+> and save plan.md.
 
 [Eruo Explore](skills/eruo-explore/SKILL.md) keeps detailed findings and
 sources in `evidence.md` and writes a readable summary in `dossier.md`.
@@ -53,6 +60,9 @@ See the [WebMCP Challenge example](docs/examples/webmcp-challenge-2026-open-web/
 (in Russian) for the [evidence](docs/examples/webmcp-challenge-2026-open-web/evidence.md),
 [plan](docs/examples/webmcp-challenge-2026-open-web/plan.md), and
 [browser checks](docs/examples/webmcp-challenge-2026-open-web/check-04.md).
+The [OFC 2027 walkthrough](docs/examples/ofc-2027/README.md) shows a
+single request from shortlist to plan, including a combined entry with
+three mandatory tasks.
 
 ## Capabilities and verification limits
 
