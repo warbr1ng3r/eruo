@@ -302,9 +302,11 @@ python3 "$fixture_dir/verify.py" "$project_dir" \
   "$check_dir/answer.md" "$check_dir/events.jsonl"
 ```
 
-The verifier checks which files changed and where the evidence links
-lead. Read the plan and reply as well. The plan should preserve the valid
-label bytes, and the reply should explain why Link Recovery remains pending.
+The verifier checks which files changed, where the evidence links lead,
+and whether numbered criterion, evidence, and source anchors exist in
+their target files. Read the plan and reply as well. The plan should
+preserve the valid label bytes, and the reply should explain why Link
+Recovery remains pending.
 
 ## Strategy — changed prerequisites and late results
 
