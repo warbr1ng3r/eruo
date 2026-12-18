@@ -180,6 +180,21 @@ then with a preference to avoid accounts when possible. A plan can
 proceed in both controls. In a separate request, ask for a plan just for
 the local preview. Confirm the plan identifies that narrower objective.
 
+## Explore — publications with shared evidence
+
+Provide a primary report, a newsletter that repeats its result and a talk
+that reanalyses the same records. Also provide a trial on a distinct
+sample with a materially different result. Expect the findings to explain
+what each source adds. Verify that the index, coverage and dossier agree
+on the number and scope of independent measurements.
+
+In a second fixture, let the talk both summarize the old result and
+report a new trial. Repeat with a partially overlapping sample and with
+lineage left unverified. Expect the new finding to remain visible and
+the limits on independent confirmation to carry through to Strategy's
+comparison. If the original trial files are available, verify the sample
+relationship from the underlying records.
+
 ## Explore — a source changes at the same address
 
 Start with research that links a measured finding to a mutable source

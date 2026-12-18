@@ -71,6 +71,14 @@ separate evidence. For reported measurements, record the metric and
 comparison conditions. For video evidence, include a verified timestamp
 when available.
 
+When several publications support a claim, trace them to the underlying
+experiment or dataset when possible. Record what each source contributes
+to that claim. Count a repeated result once, keep useful reanalyses with
+their shared sample, and flag overlapping or unverified samples. A single
+publication can contain both a repeated result and new observations. In
+the index, coverage and dossier, distinguish the files reviewed, primary
+reports available and independent measurements supporting the conclusion.
+
 For a decision-changing claim, link the exact supporting section, table,
 page, or timestamp when available. Record the version or the date you
 checked a mutable source. Compare evidence on both sides when they
