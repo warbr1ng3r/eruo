@@ -29,6 +29,13 @@ the complete `skills/eruo-scout`, `skills/eruo-explore`, and
 `skills/eruo-strategy` directories into your agent's skill directory.
 Keep them side by side so Scout and Strategy can open Explore.
 
+If your agent lists both a project and a user copy of the same skill, choose
+the intended path or use the explicit-path prompt below. Codex lists
+same-name installs separately. Eruo follows sibling skills from the selected
+installation. Scout can shortlist or review tracks on its own, and Strategy
+can compare approaches from saved evidence without Explore.
+[Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
 ## Open a skill explicitly
 
 If your agent does not discover Eruo by name, give it the actual path and your

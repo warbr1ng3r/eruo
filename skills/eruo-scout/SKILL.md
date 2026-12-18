@@ -92,8 +92,15 @@ Use a supplied output location when appropriate. Otherwise, use
 for the track overview. Verify identity before reusing either location.
 Refresh an existing report at its verified location.
 
-When the user authorizes research on a selected scope, open
-`../eruo-explore/SKILL.md` from the Scout installation. Pass:
+For a downstream stage, resolve its sibling path from the `SKILL.md` used
+for this Scout run. A copy with the same name elsewhere is a different
+installation. Use an alternate path when the user explicitly selects it.
+If the needed sibling is absent, give its path, name the affected stage,
+and show the verified materials available for that stage. A shortlist or
+track review can run with Scout alone.
+
+When the user authorizes new research on a selected scope, open
+`../eruo-explore/SKILL.md` from this Scout installation. Pass:
 
 - The event, edition, exact scope and official brief, plus the absolute
   path to the saved `tracks.md`.
@@ -106,6 +113,7 @@ Use a distinct research folder for each independently selected track.
 Keep one research folder for a combined entry with mandatory components.
 When the user asks to reuse saved research, verify those files for each
 scope and hand them off using the same procedure as new Explore results.
+Reusing verified evidence for Strategy requires the Strategy sibling.
 
 For each selected scope, retain the event, edition, exact track, verified
 absolute `evidence_path` and `dossier_path` when available, and any blocker.

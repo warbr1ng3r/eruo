@@ -17,6 +17,11 @@ reports unless they ask for another.
 - New task or research extension. Open `../eruo-explore/SKILL.md` relative
   to this installation. Pass the brief and factual constraints. Let
   Explore consider the full problem before comparing preferred solutions.
+  An Explore skill elsewhere belongs to a different installation. Use that
+  path when the user explicitly selects it. If the required sibling is
+  missing, give its path and leave existing research files intact. You can
+  still present what the verified evidence already supports or carry out a
+  separately requested Strategy step using that evidence.
 - Existing research. Use the requested evidence file or the verified
   `evidence_path` passed by the current run.
 - User-supplied idea. Evaluate it with the same criteria and evidence as
@@ -66,8 +71,11 @@ Read `evidence_path` directly, including the brief, index, relevant
 records and counterexamples. Use `dossier_path` to present the research
 to the user. For a combined run, show the saved dossier once before
 presenting alternatives. If the decision depends on a specific rule or
-number, verify it in the primary source. Keep gaps visible when they
-limit the comparison.
+number, verify it in the primary source when the request allows access.
+When using saved evidence, attribute the rule to that file and its recorded
+check date if available. Reserve claims of a fresh verification for sources
+you opened and checked during this run. Keep gaps visible when they limit
+the comparison.
 
 Compare materially different approaches, including user ideas. For each,
 explain:

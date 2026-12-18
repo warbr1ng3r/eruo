@@ -139,3 +139,24 @@ with the missing dossier identified in the response.
 For a combined-entry control, choose both SOP areas from the OFC example
 and request the full entry plan. Expect a single plan covering all four
 required outputs.
+
+## Skill discovery — user and project copies
+
+Use a scratch project with the OFC example. Open the saved track review
+by invoking `eruo-scout` from the user installation. Repeat with a full
+project copy in `.agents/skills`. The host may list both paths for the
+same name. Select the project copy explicitly when comparing versions.
+
+With a complete user installation and only Scout in the project
+installation, explicitly select the project Scout and request a plan from
+saved research. Expect Scout to name the absent project Strategy and show
+the available research. Repeat after adding project Strategy. Saved
+evidence should support the plan with both project skills and without a
+project Explore copy. A request to review the saved tracks works with
+Scout alone.
+
+Run the inverse control with only Strategy in the project installation.
+Ask to extend the OFC research, then separately ask for a comparison from
+saved evidence. The extension should report the missing project Explore
+and preserve the existing research files. The comparison can go ahead,
+with any rules taken from the saved evidence attributed to that snapshot.
