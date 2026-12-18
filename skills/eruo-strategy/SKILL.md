@@ -35,6 +35,16 @@ Ask only when the intended file remains ambiguous.
 If Explore cannot save its files, report what failed and continue only
 with verified material for the same task.
 
+For multiple independent scopes, resolve each scope's evidence and user
+decision separately. A verified evidence file supports comparison and
+planning when its dossier is unavailable. Report the missing dossier and
+use the evidence directly. When a scope lacks verified evidence or has an
+unresolved path conflict, report the affected scope and what would unblock
+it. Continue with the other scopes that have sufficient evidence and user
+authorization. Keep handoff details in the session and summarize each
+scope's result with links to its actual artifacts. Leave saved handoff
+notes as historical records unless the user explicitly requests an update.
+
 If the user supplied a dossier, follow its evidence links relative to the
 dossier and verify the evidence's task, edition and scope before comparing.
 
@@ -72,6 +82,8 @@ explain:
 Present the comparison even if the user already selected an approach.
 When the evidence supports several choices, state which assumptions
 would make each preferable.
+For a comparison-only request, present the result in chat. Save a separate
+comparison document when the user asks for one.
 
 ## Decide and write plan.md
 
@@ -88,6 +100,9 @@ Write a new `plan.md` beside the actual `evidence.md`. Use a relative link
 to the evidence and record the edition, scope and decision ownership.
 For an existing plan, edit the verified file in place, including when
 it lives in a separate folder. Keep its existing history and user edits.
+By default, write a separate plan for each independent scope with a chosen
+or delegated approach. A combined entry keeps one plan for all required
+components.
 
 1. Goal and deliverable, including every required component and official
    evaluation criteria.

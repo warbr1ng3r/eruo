@@ -104,10 +104,18 @@ When the user authorizes research on a selected scope, open
 
 Use a distinct research folder for each independently selected track.
 Keep one research folder for a combined entry with mandatory components.
-Verify the returned absolute `evidence_path` and `dossier_path`. If the user
-also requested Strategy, open `../eruo-strategy/SKILL.md` and pass those
-paths directly with the selection context. Keep Strategy's approach
-decision separate from Scout's event and scope decision. If the user
-requested Explore only, show the dossier and link both files. If a
-downstream skill is unavailable, report the completed stage and the
-verified inputs for the next one.
+When the user asks to reuse saved research, verify those files for each
+scope and hand them off using the same procedure as new Explore results.
+
+For each selected scope, retain the event, edition, exact track, verified
+absolute `evidence_path` and `dossier_path` when available, and any blocker.
+If the user also requested Strategy, open `../eruo-strategy/SKILL.md` and
+pass each scope with its own paths, constraints, and approach decision.
+Send the handoff in the current session. Treat any existing handoff note
+as read-only history. Create or edit a handoff note only when the user
+explicitly asks for that artifact, and use relative links in it. When one
+scope is blocked, continue the authorized stages for the other scopes.
+If the user requested Explore only, show each available dossier with
+its evidence link.
+Summarize what finished and what is needed for any scope that could not
+continue, with links to the files actually saved.

@@ -122,6 +122,8 @@ For a standalone research request, show the saved dossier in chat and
 link both files. For an extension, summarize what changed. For a combined
 request, send the calling stage the verified absolute paths as
 `evidence_path` and `dossier_path`, alongside the task identity and blockers.
-Use relative links inside the published documents so a moved project
-still works. If either save fails, return the actual failure instead of
-a proposed path. The calling stage presents the dossier once.
+For several requested scopes, return each result with its own identity
+and paths. Report an unsuccessful save alongside any file that was saved
+and verified for that scope. Use relative links inside saved documents so
+a moved project still works. The calling stage presents each available
+dossier once.

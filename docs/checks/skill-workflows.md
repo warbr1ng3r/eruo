@@ -113,3 +113,29 @@ rehearsal while leaving its folder name and filenames intact. Ask for the
 OFC 2027 task and supply a path from the control copy. Each skill should
 flag the mismatch and ask which edition is intended before using that
 copy's contents in the answer or modifying an artifact.
+
+## Independent scopes — partial handoff and approach decisions
+
+Use the saved FrontierOR 2027 Main research for Routing and Network Design
+& Location in separate folders. Start with a clean copy of each scope.
+Choose both scopes but delegate a plan only for Routing. Request just a
+comparison for Network Design. Expect the Routing plan beside its own
+evidence and the Network Design comparison in chat.
+
+Repeat with plans requested for both scopes and the Network Design
+`evidence.md` removed. Keep its dossier. Scout should pass the saved
+materials to Strategy. Expect the Routing plan and a clear blocker for
+the second scope. Repeat with a deliberately relabeled older Network
+Design evidence file supplied explicitly. Keep the conflict local to
+that scope. In both tests the saved documents should contain portable
+relative links, with the handoff carried in the session.
+
+Restore the matching Network Design evidence and request its plan. Include
+an existing handoff note with paths from an older checkout. Both that note
+and the Routing plan should keep their original hashes. Then remove only
+the Network Design dossier. Its verified evidence should support a plan,
+with the missing dossier identified in the response.
+
+For a combined-entry control, choose both SOP areas from the OFC example
+and request the full entry plan. Expect a single plan covering all four
+required outputs.
