@@ -28,7 +28,10 @@ reports unless they ask for another.
 
 Resolve paths in this order: the explicit user path, verified handoff from
 this run, then an unambiguous project match. Check the task, edition and
-scope before reading. Ask only when the intended file remains ambiguous.
+scope before using the file as evidence. If an explicit path conflicts
+with the task, edition or scope stated in the request, show the conflict
+and ask which target the user means before drawing conclusions or editing.
+Ask only when the intended file remains ambiguous.
 If Explore cannot save its files, report what failed and continue only
 with verified material for the same task.
 

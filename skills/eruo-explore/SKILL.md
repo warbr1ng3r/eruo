@@ -22,8 +22,10 @@ For a request to extend or verify existing research, use the supplied
 path, the artifact from this run, or an unambiguous project match, in
 that order. If the user supplied a dossier or plan, resolve its evidence
 links relative to that file and check the target's task, edition, and
-scope. Pair the dossier with that evidence. Use a uniquely verified
-match if a link is missing and record that repair. For moved research,
+scope. If the explicit file or its evidence conflicts with the requested
+task, edition, or scope, surface the conflict and ask which target the
+user means before proposing changes. Pair the dossier with that evidence.
+Use a uniquely verified match if a link is missing and record that repair. For moved research,
 derive the absolute paths again from the current files. Search by document
 identity within the project, including user-organized folders. If several
 copies still match, show the paths and ask which one to update before

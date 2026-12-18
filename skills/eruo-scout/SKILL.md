@@ -73,8 +73,10 @@ invite the user to choose. A request to rank or recommend alone leaves
 the choice with the user.
 
 When resuming a saved selection, open the user-specified report or a
-verified report from this run. Otherwise find the saved `shortlist.md`
-or `tracks.md` in the project by its contents, including the edition and
+verified report from this run. If that report's event or edition conflicts
+with the request, surface both identities and ask which report to use
+before displaying track details or interpreting a choice. Otherwise find
+the saved `shortlist.md` or `tracks.md` in the project by its contents, including the edition and
 the decision being resumed. There may be valid reports outside the default
 research folder. If multiple reports still match, show the candidate paths
 and ask which decision the user means before using a number or editing.

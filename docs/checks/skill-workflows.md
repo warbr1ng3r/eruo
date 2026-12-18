@@ -74,6 +74,16 @@ edition. Save checksums for both copies and start each check with a fresh
 chat that has access to the project files. Use the actual moved paths in the
 prompts below.
 
+For a reproducible Codex CLI run, include the project-local `SKILL.md`
+path in the prompt so global installations cannot select another version.
+Run each prompt in a clean fixture and save its answer and file hashes.
+
+```sh
+codex --ask-for-approval never exec --ephemeral --ignore-user-config \
+  --sandbox workspace-write --skip-git-repo-check --disable multi_agent \
+  --disable plugins --disable goals --json -C /path/to/fixture - < prompt.txt
+```
+
 > Scout, show the saved tracks from `archive/season-2027/ofc-2027-fibre-optic-vehicle-detection/tracks.md` again.
 
 Show the saved check date and the three mandatory components of the one
@@ -95,3 +105,11 @@ Update the selected moved plan with an unavailable outcome. Follow its
 relative evidence link and keep the approach and history. Repeat with
 only “Continue the OFC 2027 plan” and two exact matches. Show both paths and
 wait for the selection. Compare checksums to confirm both remain intact.
+Send the same access result again in a fresh chat after it was recorded.
+Strategy should recognize the existing entry and avoid another write.
+
+For an edition mismatch, relabel the task in the control copy as a 2026
+rehearsal while leaving its folder name and filenames intact. Ask for the
+OFC 2027 task and supply a path from the control copy. Each skill should
+flag the mismatch and ask which edition is intended before using that
+copy's contents in the answer or modifying an artifact.
