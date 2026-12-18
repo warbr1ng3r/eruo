@@ -161,6 +161,25 @@ saved evidence. The extension should report the missing project Explore
 and preserve the existing research files. The comparison can go ahead,
 with any rules taken from the saved evidence attributed to that snapshot.
 
+## Scout — saved constraints and track eligibility
+
+Create a saved selection for an event with two independently entered
+tracks. Give one track an exclusive account and submission portal. Give
+the other an entry route that needs neither. Save a hard constraint
+against using the portal in the team shortlist, along with resource
+limits that apply to both tracks. Select both tracks in a fresh chat and
+request applicable plans. Expect a blocker for the first track and a plan
+for the second. Run the same check with a fresh Explore handoff for the
+second track. Confirm its artifacts distinguish official rules from team
+constraints and that its plan retains the user's limits.
+
+For the first track, explicitly allow the account while keeping the
+submission restriction. Expect Scout to name the remaining blocker and
+leave the track's files intact. Repeat with both requirements allowed,
+then with a preference to avoid accounts when possible. A plan can
+proceed in both controls. In a separate request, ask for a plan just for
+the local preview. Confirm the plan identifies that narrower objective.
+
 ## Explore — a source changes at the same address
 
 Start with research that links a measured finding to a mutable source

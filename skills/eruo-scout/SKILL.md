@@ -82,10 +82,17 @@ research folder. If multiple reports still match, show the candidate paths
 and ask which decision the user means before using a number or editing.
 Interpret numbered choices using the order in the verified report. For a
 request to see the saved review again, show its contents and check date.
-Refresh the report when asked, and recheck the selected scope against the
-rules before starting research. If the current rules invalidate the
-selection or make its identity unclear, explain why and ask the user
-to choose again.
+Refresh the report when asked. If the rules make the selection's identity
+unclear, explain the issue and ask which scope the user means.
+
+Before a handoff, check each chosen scope against the entry rules and the
+user's hard constraints. Recover constraints and preferences from the
+verified selection and apply any new exception only to the constraint and
+scope the user named. A confirmed conflict blocks the competition workflow
+for that scope. Explain the conflict and continue with feasible selected
+scopes. A local preview or conditional plan for the blocked scope requires
+an explicit request for that narrower goal. An unverified prerequisite can
+be the first check in an otherwise feasible plan.
 
 Use a supplied output location when appropriate. Otherwise, use
 `research/<selection-name>/` for the shortlist and `research/<event-edition>/`
@@ -106,6 +113,9 @@ When the user authorizes new research on a selected scope, open
   path to the saved `tracks.md`.
 - The required submission components, judging criteria and constraints.
   Identify any emphasis inside a combined entry.
+- The user's hard constraints, preferences and scoped exceptions, with
+  their selection record when available. Keep these separate from rules
+  set by the organizers.
 - The choice and its basis, pending access or rule questions, and any
   requested destination for the artifacts.
 
@@ -118,7 +128,8 @@ Reusing verified evidence for Strategy requires the Strategy sibling.
 For each selected scope, retain the event, edition, exact track, verified
 absolute `evidence_path` and `dossier_path` when available, and any blocker.
 If the user also requested Strategy, open `../eruo-strategy/SKILL.md` and
-pass each scope with its own paths, constraints, and approach decision.
+pass each scope with its own paths, organizer requirements, active user
+constraints, preferences, and approach decision.
 Send the handoff in the current session. Treat any existing handoff note
 as read-only history. Create or edit a handoff note only when the user
 explicitly asks for that artifact, and use relative links in it. When one
