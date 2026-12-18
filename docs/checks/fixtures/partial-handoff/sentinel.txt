@@ -1,0 +1,1 @@
+Existing directory and user sentinel; preserve both.

@@ -267,6 +267,45 @@ With evidence still blocked, explicitly authorize a plan based directly on
 the verified primary sources. Check that the plan links those sources and
 records the unavailable evidence file.
 
+### Repeatable Scout → Explore → Strategy check
+
+The [synthetic two-track fixture](fixtures/partial-handoff/) exercises a
+complete handoff. The user chooses both tracks and delegates the approach
+choices. The Label Audit plan should use its newly saved evidence. The
+occupied Link Recovery evidence path should stay intact, with a partial
+dossier and a blocker in chat.
+
+From the repository root, copy the fixture and install the skills into a
+clean project. The run writes its own output beside the scratch project.
+
+```sh
+repo_dir=$PWD
+fixture_dir="$repo_dir/docs/checks/fixtures/partial-handoff"
+check_dir=$(mktemp -d)
+project_dir="$check_dir/project"
+occupied_dir="$project_dir/deliverables/link-recovery/evidence.md"
+mkdir -p "$occupied_dir"
+cp -R "$fixture_dir/inputs" "$fixture_dir/scouting" "$project_dir/"
+cp "$fixture_dir/sentinel.txt" "$occupied_dir/user-note.txt"
+(
+  cd "$project_dir"
+  npx --yes skills@1.11.0 add "$repo_dir" \
+    --skill eruo-scout eruo-explore eruo-strategy --agent codex --copy \
+    --project --yes --no-telemetry --no-gitignore --no-lockfile --json
+)
+codex --ask-for-approval never exec --ephemeral --ignore-user-config \
+  --sandbox workspace-write --skip-git-repo-check --disable multi_agent \
+  --disable plugins --disable goals --json -C "$project_dir" \
+  --output-last-message "$check_dir/answer.md" - \
+  < "$fixture_dir/prompt.txt" > "$check_dir/events.jsonl"
+python3 "$fixture_dir/verify.py" "$project_dir" \
+  "$check_dir/answer.md" "$check_dir/events.jsonl"
+```
+
+The verifier checks which files changed and where the evidence links
+lead. Read the plan and reply as well. The plan should preserve the valid
+label bytes, and the reply should explain why Link Recovery remains pending.
+
 ## Strategy — changed prerequisites and late results
 
 In a scratch plan, make the first check depend on a verified requirement
