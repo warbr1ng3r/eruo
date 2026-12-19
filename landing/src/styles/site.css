@@ -131,7 +131,6 @@ textarea::placeholder { color: #5b7388; }
 .preview textarea {
   min-height: 240px;
   height: min(37vh, 360px);
-  background: #f7fbfe;
   font: .9rem/1.6 Menlo, Consolas, monospace;
 }
 .preview-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 13px; margin-top: 12px; }
