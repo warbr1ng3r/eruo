@@ -23,7 +23,9 @@ npx skills@1.11.0 add warbr1ng3r/eruo -g --skill eruo-scout eruo-explore eruo-st
 
 Open the project where the research should go. Try this prompt.
 
-> $eruo-scout Upcoming online hackathons for a team of two with two weekends.
+> $eruo-scout Find upcoming online ML or product hackathons for a team of
+> two. We have one weekend. Prefer public datasets and demos we can build
+> without special hardware.
 
 You can also write “Use eruo-scout” in your request. For manual setup,
 installation in one project, or updates, see the
@@ -56,24 +58,25 @@ through the full workflow and waits for your choice at each of three steps.
    approaches and suggests a first check for each. Choose a direction and
    Strategy writes `plan.md`.
 
-Reply in the same chat. You can simply say “I’ll take the accessibility
-track” or “Start with option 1 and borrow the comparison method from
-option 3.” You can also propose your own approach.
+Reply in the same chat with your choice, such as “Take the demand
+forecasting track” or “Start with option 1 and test option 3 against it.”
+You can also propose your own approach.
 
 If you already picked an event, start at its tracks by giving Scout the
 name or the official link. To stop after getting a shortlist, a track
 review, or the research, say so in your request.
 
-> $eruo-scout Review all tracks at [event link]. We have two people and one
-> weekend. Tell me what the judges expect and which tracks fit us. Just
-> compare the tracks.
+> $eruo-scout Review all tracks at [official event link]. We can build a
+> web demo or train a tabular model, and we have one weekend. For each
+> track, show what the judges expect, what data we can use, and what we
+> could deliver. Stop after the track review.
 
 You can delegate any of the decisions. To get a plan without replying at
 each step, ask Scout to choose the competition, track, and approach.
 
-> $eruo-scout Find an online hackathon a team of two can enter in one weekend.
-> Choose the event, track, and starting approach for us and write plan.md.
-> Prefer public rules and an idea we can test in a few hours.
+> $eruo-scout Find an online hackathon where two developers can build a
+> demo in one weekend using public data. Choose the event, track, and
+> starting approach for us, then write plan.md.
 
 ### Research a question or task with Explore
 
@@ -84,13 +87,13 @@ failed, and which findings apply to your situation. Start with `dossier.md`
 for the readable summary. Open `evidence.md` when you want the details or
 the sources behind a claim.
 
-> $eruo-explore Research ways for a volunteer repair café to manage its
-> walk-in queue. We have two volunteers and one shared tablet. Look at
-> what similar events tried and what we could test in one afternoon.
+> $eruo-explore We're entering a demand forecasting competition. The rules
+> and scoring metric are in track.md. Find how top teams approached similar
+> competitions, what to use as a baseline, and how to split the data by
+> time so future sales don't leak into training.
 
-Ask for more research in plain language. For example, “Add examples of
-events that managed the queue on paper, and check what happened when
-several visitors arrived together.”
+Ask for more research in plain language. For example, “Find out how top
+teams handled products with little or no sales history.”
 
 ### Turn research into a decision with Strategy
 
@@ -104,9 +107,21 @@ and proposes a first check that could change the decision. After you pick
 an approach or delegate the choice, `plan.md` records what to do first and
 how to tell whether it worked.
 
-> $eruo-strategy We need to search 500 help articles locally on a laptop.
-> We have a day to build a baseline. Research and compare approaches, give
-> me a first check for each, and wait for my choice before writing the plan.
+> $eruo-strategy Use the saved forecasting research. Compare a seasonal
+> baseline and a model that uses recent sales as features. Show the risks
+> and propose a first check on held-out weeks. Wait for my choice.
+
+Once you've chosen, reply with the roles you want each approach to play.
+
+> $eruo-strategy Use the seasonal baseline as the control and gradient
+> boosting as the challenger. Write plan.md for the comparison.
+
+You can also start Strategy on a product decision outside a competition.
+
+> $eruo-strategy Users of our analytics app drop off when asked to connect
+> their first data source. Use brief.md to compare an onboarding demo with
+> sample data and a guided setup. Propose how to measure activation and
+> wait for my choice.
 
 If you want to choose later in a new chat, ask Strategy to save the
 numbered comparison. Then give the saved file's path and your choice.
@@ -118,9 +133,13 @@ check you ran. It records the outcome in the plan and updates what to do
 next. If a result puts the approach in doubt, ask it to compare alternatives
 again or tell it which direction you want to try.
 
-> $eruo-strategy Update our repair café plan. Intake averaged four minutes
-> against our two-minute target. Record the result and propose the next
-> check we can do with one tablet.
+> $eruo-strategy Update plan.md from the forecasting check. On held-out
+> weeks, boosting cut overall error from 18% to 16%, but error on new
+> products rose from 21% to 24%. Compare that with the plan's criteria and
+> update the next action.
+
+If work is blocked, the next action tells you what will confirm you can
+continue and which check to resume.
 
 To pick up later, open the same project and point to the saved `plan.md`
 or `dossier.md` you want to continue from. Use the actual path from the
