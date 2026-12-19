@@ -9,7 +9,7 @@ open-ended tasks. It studies the brief, theory, and practical examples,
 then compares approaches against the task's criteria. Once you choose a
 direction, it writes a plan and updates it as you test your decisions.
 
-[Русская версия](README_ru.md) · [Agent Skills](https://agentskills.io/)
+[Website and Scout prompt builder](https://eruo.pages.dev/) · [Русская версия](README_ru.md) · [Agent Skills](https://agentskills.io/)
 
 ## Get started
 
@@ -26,6 +26,8 @@ Open the project where the research should go. Try this prompt.
 > $eruo-scout Find upcoming online ML or product hackathons for a team of
 > two. We have one weekend. Prefer public datasets and demos we can build
 > without special hardware.
+
+Build your own request with the [Scout prompt builder](docs/SCOUT_PROMPTS.md).
 
 You can also write “Use eruo-scout” in your request. For manual setup,
 installation in one project, or updates, see the

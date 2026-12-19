@@ -1,0 +1,133 @@
+---
+import Field from '../components/Field.astro'
+import Select from '../components/Select.astro'
+import { languages, locales, promptBlocks, repository, type Locale } from '../content'
+import brand from '../../../docs/assets/brand/readme-dark.svg?raw'
+import '../styles/site.css'
+
+export function getStaticPaths() {
+  return languages.map(language => ({
+    params: { lang: language.locale === 'en' ? undefined : language.locale },
+    props: { locale: language.locale },
+  }))
+}
+
+const { locale } = Astro.props as { locale: Locale }
+const { tag, path } = languages.find(language => language.locale === locale)!
+const copy = locales[locale]
+const { starters, criteria } = promptBlocks(locale)
+const installer = repository + '/blob/main/docs/INSTALLATION' + (locale === 'ru' ? '_ru' : '') + '.md'
+const logo = brand.replace('560 140', '491 140').replace('width="560"', 'width="491"')
+const mark = brand.replace('26 0 560 140', '15 11 133 118')
+  .replace('width="560" height="140"', 'width="133" height="118"')
+  .replace(/\s*<g id="wordmark"[\s\S]*?<\/g>/, '')
+const svg = (source: string) => 'data:image/svg+xml,' + encodeURIComponent(source)
+---
+
+<!doctype html>
+<html lang={tag}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={copy.description} />
+    <meta name="theme-color" content="#0d1d2a" />
+    <title>Eruo · {copy.builder}</title>
+    <link rel="icon" href={svg(mark)} type="image/svg+xml" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    {languages.map(language => (
+      <link rel="alternate" hreflang={language.tag} href={new URL(language.path, Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={Astro.site} />
+  </head>
+  <body>
+    <header class="site-header frame">
+      <a class="brand" href={path}><img src={svg(logo)} width="103" height="29" alt="Eruo" /></a>
+      <nav aria-label={copy.navigation}>
+        <div class="languages">
+          {languages.map(language => (
+            <a href={language.path} lang={language.tag} hreflang={language.tag}
+              aria-current={language.locale === locale ? 'page' : undefined}
+              aria-label={language.name}>{language.label}</a>
+          ))}
+        </div>
+        <a class="source" href={repository}>GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero-surface">
+        <canvas class="scene" aria-hidden="true"></canvas>
+        <section class="concept-hero frame" aria-labelledby="headline">
+          <div>
+            <h1 id="headline">{copy.headline[0]}<br /><span>{copy.headline[1]}</span></h1>
+            <p>{copy.intro}</p>
+            <div class="actions">
+              <a class="button" href="#builder">{copy.action} <span aria-hidden="true">↓</span></a>
+              <a class="install" href={installer}>{copy.install} <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="atlas" aria-labelledby="diagram-title">
+            <div class="atlas-header">
+              <i aria-hidden="true"></i><h2 id="diagram-title">{copy.workflow}</h2>
+            </div>
+            <canvas class="route-map" aria-hidden="true"></canvas>
+            <ol class="route-labels">{copy.columns.map(label => <li>{label}</li>)}</ol>
+            <figcaption><i aria-hidden="true"></i>{copy.chosen}</figcaption>
+          </figure>
+        </section>
+      </div>
+      <div class="builder-band">
+        <section class="builder frame" id="builder" aria-labelledby="builder-title"
+          data-copied={copy.copied} data-empty={copy.empty} data-copy-failed={copy.copyFailed}
+          data-block-copy-failed={copy.blockCopyFailed}>
+          <header class="builder-header">
+            <h2 id="builder-title">{copy.builder}</h2>
+            <p>{copy.instructions}</p>
+          </header>
+          <div class="workspace">
+            <div class="panel start-panel">
+              <Field id="start" label={copy.start}>
+                <Select id="start" label={copy.start} value="0"
+                  options={starters.map(({ title }, index) => ({ value: String(index), label: title }))} />
+              </Field>
+              {starters.map(({ text }, index) => <template data-starter={String(index)}>{text}</template>)}
+            </div>
+            <div class="preview panel">
+              <label class="section-title" for="prompt">{copy.preview}</label>
+              <p class="hint" id="prompt-help">{copy.editPrompt}</p>
+              <textarea id="prompt" aria-describedby="prompt-help" spellcheck="false">{starters[0].text}</textarea>
+              <div class="preview-footer">
+                <button class="button" type="button" data-copy="prompt">{copy.copy}</button>
+                <p class="hint">{copy.privacy}</p>
+              </div>
+            </div>
+            <section class="panel criteria-panel" aria-labelledby="criteria-title">
+              <h3 class="section-title" id="criteria-title">{copy.criteria}</h3>
+              <p class="hint">{copy.criteriaHint}</p>
+              <div class="criteria-list">
+                {criteria.map(({ title, text }, index) => (
+                  <div class="criterion" data-criterion>
+                    <label for={'criterion-' + index}>
+                      <input id={'criterion-' + index} type="checkbox" aria-controls="prompt" />
+                      <span>{title}</span>
+                    </label>
+                    <button class="copy-small" type="button" data-copy={'criterion-' + index}
+                      aria-label={copy.block + ' · ' + title}>{copy.block}</button>
+                    <template>{text}</template>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+          <p id="copy-status" class="copy-status" role="status" aria-atomic="true"></p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer frame">
+      <a href={repository}>{copy.footer} <span aria-hidden="true">↗</span></a>
+    </footer>
+    <script>
+      import '../scripts/builder.js'
+      import '../scripts/diagram.js'
+    </script>
+  </body>
+</html>
