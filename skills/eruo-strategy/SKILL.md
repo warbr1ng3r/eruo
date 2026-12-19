@@ -231,7 +231,9 @@ the active check.
   Keep the rerun procedure and measurable criteria in the active check.
   Refer to the History entry for case-specific observations.
 - If a prerequisite was unavailable or the result was inconclusive,
-  record that outcome and state what would make the check decidable.
+  record the outcome in History. In Next action, state what would
+  confirm readiness and name the check to resume once confirmed. Use its
+  ID and link to its section when available.
   Keep the approach unless the user chooses or delegates a change, or an
   agreed fallback explicitly covers that outcome.
 - If the main assumption fails, apply a viable replacement explicitly
