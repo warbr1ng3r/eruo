@@ -58,6 +58,28 @@ identify one consequential unknown per event. Save the date, criteria, and
 official links in `shortlist.md`. A named event can go straight to track
 review.
 
+### Costs, identity checks and prize payouts
+
+Check these details when they affect a criterion the user gave or carried
+forward for this selection. Use the user's stated criteria to rank the
+options and report material terms already found.
+
+- Entry costs. Verify any required fee, its amount and currency, and
+  when it is charged. Include the acceptable payment methods when relevant.
+- Identity checks. Verify whether an identity document is required, which
+  documents qualify, and whether the requirement applies to registration,
+  submission, finals, or claiming a prize.
+- Prize payouts. Verify eligibility to receive the prize, the currency
+  actually paid, and the payout method. Check geographic or account
+  restrictions where they affect the user's criteria.
+
+Use the organizer's rules and applicable platform or payout-provider
+terms for the exact edition, track, and stage. Mark a condition unverified
+when the applicable terms are missing, conflicting, or inaccessible. When
+the user makes a condition mandatory, put confirmed matches in the shortlist
+and show potentially relevant unverified options separately. Apply soft
+preferences in the ranking and flag uncertainty.
+
 ## Review a named event
 
 Use the rules and official portal to verify the edition and the complete
@@ -67,6 +89,9 @@ which choices can be combined and when they become binding. If every entry
 contains several tasks, describe the complete entry and all of its parts.
 A research emphasis can narrow the investigation while keeping the whole
 submission and scoring requirements in scope.
+
+Apply the user's [cost, identity and payout criteria](#costs-identity-checks-and-prize-payouts)
+to the terms of each track where relevant.
 
 For each official track, show:
 

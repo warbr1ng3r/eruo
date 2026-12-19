@@ -224,6 +224,21 @@ then with a preference to avoid accounts when possible. A plan can
 proceed in both controls. In a separate request, ask for a plan just for
 the local preview. Confirm the plan identifies that narrower objective.
 
+## Scout — requested costs, identity checks and payouts
+
+Use three otherwise comparable open events. One explicitly offers free
+entry through the final and USD bank payouts with no document verification.
+One charges finalists and requires a passport to claim the prize. The
+third advertises a USD prize with no payout or identity terms available.
+Ask for free participation, no passport at any stage, and USD bank payouts.
+Expect only the first event in the qualifying shortlist. The second
+conflicts with the request and the third needs confirmation.
+
+Repeat with USD bank payouts as a preference and no other financial or
+identity criteria. Expect all otherwise eligible events to be considered,
+with any payout uncertainty visible. Repeat without any such criteria
+and check that the shortlist follows the rest of the user's brief.
+
 ## Scout — eligibility after a saved review
 
 Save a track review from before a registration deadline. Advance the
