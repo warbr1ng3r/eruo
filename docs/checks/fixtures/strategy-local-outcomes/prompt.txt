@@ -1,0 +1,5 @@
+Use the project-local $eruo-strategy at .agents/skills/eruo-strategy/SKILL.md.
+Run the current first check in plan.md and update that same plan from the
+observed outcome. Keep the chosen approach and leave correction of the
+input to me. Stop after the first check. Use only this project's files and
+local commands. Write the update in English.

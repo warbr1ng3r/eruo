@@ -1,0 +1,36 @@
+# Repair shop catalog
+
+The first check has not run yet.
+[Evidence](evidence.md#catalog-rules)
+
+## Goal and decision
+
+Export the repair shop catalog to CSV with a unique ID and a nonempty label
+on each row. The user chose CSV with on-disk validation. JSON is a proposed
+fallback. Keep the existing column order.
+
+## First check
+
+### check-catalog-01
+
+Verify that `inputs/catalog.csv` exists and can be read. Then run
+`python3 check_catalog.py` from the project root. It always writes to
+`results/check.json`.
+
+Pass requires 5 of 5 valid rows. A blank label is a recoverable data error.
+Restore it in the source export and rerun against the same threshold.
+If the CSV is unavailable, wait for a readable export.
+
+## Later check
+
+### check-catalog-02
+
+After a pass, verify that the demo can read the catalog. In this fixture
+`python3 next_check.py` marks the start of that check. Run it only when
+separately requested.
+
+## History
+
+| Check | Input and criterion | Result |
+| --- | --- | --- |
+| check-demo-00 | sample-3, 3 of 3 valid rows | Passed. [Previous receipt](results/check.json) |

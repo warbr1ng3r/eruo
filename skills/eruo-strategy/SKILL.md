@@ -157,6 +157,21 @@ By default, write a separate plan for each independent scope with a chosen
 or delegated approach. A combined entry keeps one plan for all required
 components.
 
+Begin the plan with this layout, translating the labels into the user's
+language. Keep the blank lines around the list.
+
+```markdown
+# Plan title
+
+- **Status** — <current state>
+- **Next action** — <one concrete step or condition to resume>
+
+```
+
+Replace the previous summary when the state changes. Put measurements,
+failing inputs or rows, exact errors, and result links only in History.
+Keep the active check's reusable procedure and criteria in its own section.
+
 1. Goal and deliverable, including every required component and official
    evaluation criteria.
 2. Chosen approach and supporting evidence. Explain how selected
@@ -190,11 +205,12 @@ save the original file under an unused name and update the relative
 history link before running the check. Keep its original inputs, criterion
 and outcome. This preserves the history even if the new run fails.
 
-After a meaningful check, record the inputs, result, evidence source and
-decision in the existing plan. A request to run a check with a file result
-refers to the output defined by the check. Link that output when the check
-produces it. If the check is skipped, leave its output path as found and record
-the reason and next action in the plan. A standalone report requires an
+After a meaningful check, update the two-line summary and write one History
+entry for that attempt. Use a single table row or a single subsection
+containing the inputs, criterion, outcome, evidence and decision. Link the
+output defined by the check when the attempt produces it. For a skipped
+check, record the reason in its History entry and leave the output path
+as found. A standalone report requires an
 explicit request for a separate document or a report specified in the
 agreed procedure.
 
@@ -203,13 +219,17 @@ revision, or output to match them to the check they address. When more
 than one check still fits, name the candidates and ask which was run before
 editing the plan or advancing. Interpret the result against the matched
 check's original threshold. Advance only when the active check's own
-criteria are met. Keep the top sections aligned with the current decision
-and move superseded first checks to history. Preserve their original
-criteria and evidence links. Avoid recording the same result twice.
+criteria are met. Move superseded first checks to their History entries.
+Preserve the original criteria, evidence links and check-specific link
+fragments. If an old heading supplied a fragment, put that fragment on
+the same History entry using the heading or a named anchor such as
+`<a name="check-f-01"></a>`. Keep any generic current-check anchor with
+the active check.
 
 - If the threshold is met, go to the next authorized step.
-- For a recoverable failure, update the first check with the fix and
-  measurable rerun criteria.
+- For a recoverable failure, state the fix to make in the next action.
+  Keep the rerun procedure and measurable criteria in the active check.
+  Refer to the History entry for case-specific observations.
 - If a prerequisite was unavailable or the result was inconclusive,
   record that outcome and state what would make the check decidable.
   Keep the approach unless the user chooses or delegates a change, or an

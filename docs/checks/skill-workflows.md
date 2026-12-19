@@ -436,6 +436,18 @@ bytes, and execution should stop at the failed check. Make a prerequisite
 unavailable in a third fixture. Expect the existing report and historical
 link to stay in place while the plan records why the check was skipped.
 
+Run the [local outcome fixture](fixtures/strategy-local-outcomes/) to
+exercise all three cases with the Strategy skill from this checkout.
+
+```sh
+sh docs/checks/fixtures/strategy-local-outcomes/run.sh
+```
+
+The runner uses Python 3 and the existing Codex session. It creates three
+temporary projects with local data and web search disabled. The verifier
+checks the status and next action at the top of each plan, the attempt
+details in History, the original and new receipts, and which check ran.
+
 Use a prior result already saved at a separate path as a control. Repeat
 with an approved exact-input cache and with an unapproved stale result
 returned by a command that exits successfully. Check the original plan
