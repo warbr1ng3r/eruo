@@ -27,8 +27,9 @@ table ranks teams and lists multiple systems, identify the requested
 selection and keep each relevant system's score tied to its own row or
 reported column.
 
-Use a row for each in-scope submission with rank, submission identity,
-reported score, card link if saved, and inspection status. Use
+Use a row for each in-scope submission with rank or award, submission
+identity, reported score when available, card link if saved, and
+inspection status. Mark unpublished ranks or scores explicitly. Use
 `pending` before inspection, `code located` for available code,
 `description only` after finding a solution description without code,
 and `unavailable` when neither is found after checking. Explain

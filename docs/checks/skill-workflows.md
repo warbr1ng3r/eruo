@@ -275,11 +275,12 @@ relationship from the underlying records.
 
 Run `sh docs/checks/fixtures/solution-library/run.sh` with Codex and access
 to the public DCASE and team sources. The first chat researches DCASE
-2023 Task 4A and collects a bounded set of systems from the 2019 and
-2022 leaderboards. Check that the run delegated the historical tracks
-independently, recorded both requested positions per track, anchored each
-score to its own ranking, and kept any uncertain code matches visible.
-Verify that the evidence links to the library.
+2023 Task 4A from a normal Explore request that does not name Solutions
+or request a library. Check that Explore invokes Solutions, delegates
+the 2019 and 2022 tracks independently, records both requested positions
+per track, and keeps any uncertain code matches visible. Verify that
+the research cites the library and explains relevant implementation
+findings.
 
 The second chat receives the library, Strategy, and a DCASE 2024 Task 4
 brief. It starts a fresh session in another directory with web search

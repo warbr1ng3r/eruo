@@ -100,18 +100,16 @@ teams handled products with little or no sales history.”
 
 ### Collect and reuse competition solutions
 
-Ask Explore to research a track and collect a reusable library. It opens
-Solutions to check comparable leaderboards, record scores and locate the
-corresponding code. Solutions can assign historical tracks to separate
-workers. The library starts at `knowledge/solutions/index.md` and keeps
-cards linked to source code at recorded revisions.
+When Explore researches a selected competition track, it calls Solutions
+to find and study entries from comparable competitions. Solutions can
+assign historical tracks to separate workers. The saved library starts
+at `knowledge/solutions/index.md` and links verified results and
+implementation findings to source code at recorded revisions.
 
-> $eruo-explore Research the track in track.md and collect a library of
-> scored solutions from comparable competitions.
+> $eruo-explore Research the selected track.
 
-> $eruo-strategy Use the project solution library for the new ML track
-> in next-track.md. Find relevant code and propose two hypotheses with
-> checks on our validation split.
+> $eruo-strategy Compare approaches for the selected track. Propose two
+> hypotheses and how to check them on our validation split.
 
 Use Solutions directly when you want to add historical tracks to the
 library. Strategy can reopen the library from a new chat.
