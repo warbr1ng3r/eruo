@@ -28,6 +28,7 @@ Open the project where the research should go. Try this prompt.
 > without special hardware.
 
 Build your own request with the [Scout prompt builder](docs/SCOUT_PROMPTS.md).
+If you already have an event or track, [start from your choice](#find-a-hackathon-and-go-all-the-way-to-a-plan).
 
 You can also write “Use eruo-scout” in your request. For manual setup,
 installation in one project, or updates, see the
@@ -43,83 +44,79 @@ could rule out an option, such as time, budget, or data access.
 | --- | --- |
 | Find a competition or choose a track at an event you already know | [Scout](skills/eruo-scout/SKILL.md) |
 | Understand a task, see how others solved it, and find evidence | [Explore](skills/eruo-explore/SKILL.md) |
-| Build or extend a library of scored competition solutions | [Solutions](skills/eruo-solutions/SKILL.md) |
+| Add past competition solutions directly to the library | [Solutions](skills/eruo-solutions/SKILL.md) |
 | Compare ways to solve a task, make a plan, or update one after a check | [Strategy](skills/eruo-strategy/SKILL.md) |
 
 ### Find a hackathon and go all the way to a plan
 
-Give Scout your criteria, as in the example above. By default, it takes you
-through the full workflow and waits for your choice at each of three steps.
+If Scout found candidates, reply with the competition you want. If you
+already have an event, give Scout its official link or name to compare
+the tracks. Scout checks the rules, dates, deliverables, judging, and
+data access. You can ask it to stop after the shortlist or track review.
 
-1. **Competition.** Scout checks what is open, who can enter, and the
-   deadlines. It ranks the matches for your criteria and saves them in
-   `shortlist.md`. Reply with the competition you want.
-2. **Track.** Scout shows every official track, what to submit, how judging
-   works, and plausible ways to approach it. It gives its assessment of
-   each track in `tracks.md`. Reply with the track you want investigated.
-3. **Approach.** Explore researches the chosen track. Strategy then compares
-   approaches and suggests a first check for each. Choose a direction and
-   Strategy writes `plan.md`.
+> $eruo-scout We picked this hackathon [official link]. Which tracks fit
+> a two-person team with one weekend? Explain what each track requires,
+> what data we can use, and how entries are judged.
 
-Reply in the same chat with your choice, such as “Take the demand
-forecasting track” or “Start with option 1 and test option 3 against it.”
-You can also propose your own approach.
+**Once you choose a track, send one reply in the same chat.** Scout passes
+the track to Explore. Explore researches it and automatically calls
+Solutions to study past entries. Strategy uses those findings to compare
+approaches and waits for your choice.
 
-If you already picked an event, start at its tracks by giving Scout the
-name or the official link. To stop after getting a shortlist, a track
-review, or the research, say so in your request.
+> I choose [track name]. Continue through comparison. Use eruo-explore
+> to study the task, data, rules, and evaluation. Have eruo-solutions
+> build a knowledge base. Aim for 3–5 comparable past tracks and several
+> distinct solutions per track where available. Verify their ranks and
+> scores, and read the relevant code.
+>
+> Then have eruo-strategy propose a baseline and 2–3 alternatives. Explain
+> which past solutions inform each idea, what to adapt, and the first check
+> to run with a split, metric, and success threshold. Wait for my choice.
 
-> $eruo-scout Review all tracks at [official event link]. We can build a
-> web demo or train a tabular model, and we have one weekend. For each
-> track, show what the judges expect, what data we can use, and what we
-> could deliver. Stop after the track review.
+If you chose the track outside Scout, start the same request with
+`$eruo-explore` and provide the track name or official brief. The skill
+names in the example show the sequence. A normal request to fully
+research a selected track already triggers Solutions.
 
-You can delegate any of the decisions. To get a plan without replying at
-each step, ask Scout to choose the competition, track, and approach.
-
-> $eruo-scout Find an online hackathon where two developers can build a
-> demo in one weekend using public data. Choose the event, track, and
-> starting approach for us, then write plan.md.
+**After the comparison**, reply “Use option 2 and keep the baseline as
+the control. Record the first check.” Strategy writes the plan once you
+choose. You can also delegate the event, track, or approach selection.
 
 ### Research a question or task with Explore
 
-Give Explore a brief, a link, or a question. It checks the starting facts,
-looks at theory and practical examples, and studies past competition
-entries when relevant. It looks for approaches that worked, where they
-failed, and which findings apply to your situation. Start with `dossier.md`
-for the readable summary. Open `evidence.md` when you want the details or
-the sources behind a claim.
+Give Explore a brief, a link, or a question when you want to understand
+the task before comparing approaches. It checks the starting facts,
+studies methods and practical examples, and explains what applies to
+your case. It saves the summary in `dossier.md` and the supporting
+evidence in `evidence.md`.
 
-> $eruo-explore We're entering a demand forecasting competition. The rules
-> and scoring metric are in track.md. Find how top teams approached similar
-> competitions, what to use as a baseline, and how to split the data by
-> time so future sales don't leak into training.
+> $eruo-explore We're entering the demand forecasting track [official
+> link]. Research the task in depth. Focus on forecasting for products
+> with little sales history and how to validate on future weeks.
 
 Ask for more research in plain language. For example, “Find out how top
 teams handled products with little or no sales history.”
 
 ### Collect and reuse competition solutions
 
-When Explore researches a selected competition track, it calls Solutions
-to find and study entries from comparable competitions. Solutions can
-assign historical tracks to separate workers. The saved library starts
-at `knowledge/solutions/index.md` and links verified results and
-implementation findings to source code at recorded revisions.
+Solutions picks past tracks that share the task, data, metric, or
+validation setup. It checks official results, records places, awards
+and published scores, and links available implementations to their
+source revisions. It reads relevant code to explain which techniques
+can transfer and records gaps when results or code are unavailable.
+When the agent supports subagents, Solutions can assign historical
+tracks to separate workers. Otherwise it collects them sequentially.
 
-> $eruo-explore Research the selected track.
-
-> $eruo-strategy Compare approaches for the selected track. Propose two
-> hypotheses and how to check them on our validation split.
-
-Use Solutions directly when you want to add historical tracks to the
-library. Strategy can reopen the library from a new chat.
+The library starts at `knowledge/solutions/index.md`. Strategy can use
+it in this project in a new chat. Call `$eruo-solutions` directly when
+you want to add more past tracks to the library.
 
 ### Turn research into a decision with Strategy
 
-Start with Strategy if you already have research or want the agent to
-research and compare options in one request. With a fresh task, Strategy
-uses Explore first. With existing research, point Strategy to the saved
-summary or evidence when you want it to use a specific study.
+Start with Strategy when you want a comparison. It picks up the
+research and library for the selected track. For a new task, it first
+calls Explore, which also brings in Solutions for full competition
+research.
 
 Strategy explains the trade-offs, rates each option against your criteria,
 and proposes a first check that could change the decision. After you pick
@@ -143,7 +140,8 @@ You can also start Strategy on a product decision outside a competition.
 > wait for my choice.
 
 If you want to choose later in a new chat, ask Strategy to save the
-numbered comparison. Then give the saved file's path and your choice.
+numbered comparison. Then reopen the same project and give the track
+name and your choice.
 
 ### Run the first check and keep the plan current
 
@@ -160,9 +158,9 @@ again or tell it which direction you want to try.
 If work is blocked, the next action tells you what will confirm you can
 continue and which check to resume.
 
-To pick up later, open the same project and point to the saved `plan.md`
-or `dossier.md` you want to continue from. Use the actual path from the
-earlier reply if you have several studies in the same project.
+To pick up in a new chat, open the same project and name the
+competition and track. Eruo finds the matching research or plan. If
+several saved versions match, identify which one you want to use.
 
 ### See finished examples
 
