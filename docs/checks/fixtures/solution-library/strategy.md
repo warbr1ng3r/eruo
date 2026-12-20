@@ -1,0 +1,5 @@
+$eruo-strategy Use the project solution library for a quick comparison on the [DCASE 2024 Task 4](https://dcase.community/challenge2024/task-sound-event-detection-with-heterogeneous-training-dataset-and-potentially-missing-labels) track described below. Use the project installation in `.agents/skills`.
+
+The task is to localize audio events in heterogeneous datasets with potentially missing class labels. Compare against the official Mean Teacher baseline on the provided DESED strong-label validation and MAESTRO soft-label validation splits, using DESED PSDS1 and MAESTRO macro-average partial AUC, respectively. Consider event localization, weak supervision or postprocessing. Keep track of which classes have valid supervision in each source dataset.
+
+Suggest two testable changes drawn from different saved historical entries. For each, inspect the saved source and explain a detail that goes beyond the card. Cite the solution card and relevant local code lines. Give an adaptation and a measurable first check for the current track. Use the library and this brief only. Answer in chat with the library intact.

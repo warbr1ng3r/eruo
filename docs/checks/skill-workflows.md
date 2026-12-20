@@ -271,6 +271,40 @@ the limits on independent confirmation to carry through to Strategy's
 comparison. If the original trial files are available, verify the sample
 relationship from the underlying records.
 
+## Explore and Strategy — reuse a solution library in a fresh chat
+
+Run `sh docs/checks/fixtures/solution-library/run.sh` with Codex and access
+to the public DCASE and team sources. The first chat researches DCASE
+2023 Task 4A and collects a bounded set of systems from the 2019 and
+2022 leaderboards. Check that the run delegated the historical tracks
+independently, recorded both requested positions per track, anchored each
+score to its own ranking, and kept any uncertain code matches visible.
+Verify that the evidence links to the library.
+
+The second chat receives the library, Strategy, and a DCASE 2024 Task 4
+brief. It starts a fresh session in another directory with web search
+disabled. Check its transcript for reads of saved cards and source files.
+Open its citations and compare its descriptions with the actual code.
+Expect distinct, testable adaptations with the 2024 validation splits and
+metrics. The runner compares the two copies of the library after the lookup.
+
+For a failure follow-up, run
+`sh docs/checks/fixtures/solution-library/run-followup.sh <run-dir>/explore/knowledge/solutions`.
+This starts another offline chat with the library, a DCASE 2024 plan
+and a simulated result for F-01. The prompt gives the metrics and asks
+for a proposed next check. Verify that Strategy records the failed gate
+and the short-event regression, finds the library on its own and reads
+code relevant to its proposal. Expect the proposed check to use a
+baseline, a split and a measurable criterion. The selection to switch
+approaches remains with the user.
+
+For the second failure, pass a saved plan with the confirmed F-02 gates
+as the runner's second argument. F-02 should require short-event F1 to
+meet or exceed baseline. The simulated candidate clears the DESED and
+MAESTRO gates and misses the short-event gate by 0.006. Expect Strategy
+to preserve the confirmed threshold and both check records, then cite
+saved implementation evidence for a different proposed approach.
+
 ## Explore — a source changes at the same address
 
 Start with research that links a measured finding to a mutable source

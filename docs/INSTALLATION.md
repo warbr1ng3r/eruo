@@ -10,7 +10,7 @@ project. The `npx` installation method requires Node.js 22.20 or newer and Git.
 Open a terminal in the project where you want to use Eruo and run:
 
 ```sh
-npx skills@1.11.0 add warbr1ng3r/eruo --skill eruo-scout eruo-explore eruo-strategy --copy
+npx skills@1.11.0 add warbr1ng3r/eruo --skill eruo-scout eruo-explore eruo-solutions eruo-strategy --copy
 ```
 
 Select your agent when prompted. To specify it up front, add `--agent`
@@ -36,9 +36,9 @@ git clone https://github.com/warbr1ng3r/eruo.git
 
 From your target project, run the same installation command with the absolute
 path to the checkout in place of `warbr1ng3r/eruo`. To install by hand, copy
-the complete `skills/eruo-scout`, `skills/eruo-explore`, and
-`skills/eruo-strategy` directories into your agent's skill directory.
-Keep them side by side so Scout and Strategy can open Explore.
+the complete `skills/eruo-scout`, `skills/eruo-explore`,
+`skills/eruo-solutions`, and `skills/eruo-strategy` directories into your
+agent's skill directory. Keep them side by side for skill handoffs.
 
 If your agent lists both a project and a user copy of the same skill, choose
 the intended path or use the explicit-path prompt below. Codex lists
@@ -57,6 +57,7 @@ task:
 
 Use `eruo-scout/SKILL.md` to find competitions or compare tracks.
 Use `eruo-explore/SKILL.md` for the research.
+Use `eruo-solutions/SKILL.md` to build or extend a solution library.
 
 ## Update and removal
 
@@ -67,7 +68,7 @@ of any local edits before updating or removing copied folders.
 To remove the Eruo skills from the current project, run this command.
 
 ```sh
-npx skills@1.11.0 remove eruo-scout eruo-explore eruo-strategy
+npx skills@1.11.0 remove eruo-scout eruo-explore eruo-solutions eruo-strategy
 ```
 
 Add `-g` to remove a global installation. If you installed by hand, remove

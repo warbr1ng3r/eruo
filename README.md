@@ -18,7 +18,7 @@ Node.js 22.20 or newer and Git. The `-g` flag installs the skills for use
 across your projects.
 
 ```sh
-npx skills@1.11.0 add warbr1ng3r/eruo -g --skill eruo-scout eruo-explore eruo-strategy --copy
+npx skills@1.11.0 add warbr1ng3r/eruo -g --skill eruo-scout eruo-explore eruo-solutions eruo-strategy --copy
 ```
 
 Open the project where the research should go. Try this prompt.
@@ -43,6 +43,7 @@ could rule out an option, such as time, budget, or data access.
 | --- | --- |
 | Find a competition or choose a track at an event you already know | [Scout](skills/eruo-scout/SKILL.md) |
 | Understand a task, see how others solved it, and find evidence | [Explore](skills/eruo-explore/SKILL.md) |
+| Build or extend a library of scored competition solutions | [Solutions](skills/eruo-solutions/SKILL.md) |
 | Compare ways to solve a task, make a plan, or update one after a check | [Strategy](skills/eruo-strategy/SKILL.md) |
 
 ### Find a hackathon and go all the way to a plan
@@ -96,6 +97,24 @@ the sources behind a claim.
 
 Ask for more research in plain language. For example, “Find out how top
 teams handled products with little or no sales history.”
+
+### Collect and reuse competition solutions
+
+Ask Explore to research a track and collect a reusable library. It opens
+Solutions to check comparable leaderboards, record scores and locate the
+corresponding code. Solutions can assign historical tracks to separate
+workers. The library starts at `knowledge/solutions/index.md` and keeps
+cards linked to source code at recorded revisions.
+
+> $eruo-explore Research the track in track.md and collect a library of
+> scored solutions from comparable competitions.
+
+> $eruo-strategy Use the project solution library for the new ML track
+> in next-track.md. Find relevant code and propose two hypotheses with
+> checks on our validation split.
+
+Use Solutions directly when you want to add historical tracks to the
+library. Strategy can reopen the library from a new chat.
 
 ### Turn research into a decision with Strategy
 

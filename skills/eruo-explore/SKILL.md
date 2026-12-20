@@ -3,7 +3,8 @@ name: eruo-explore
 description: >-
   Researches a competition or open-ended task from a link, brief, or rules.
   Extracts criteria, studies comparable cases, and writes evidence.md and
-  dossier.md. Extends or verifies an existing investigation when asked.
+  dossier.md. Extends or verifies research and calls eruo-solutions
+  for a reusable competition solution library when requested.
 ---
 
 # Eruo Explore
@@ -55,8 +56,10 @@ eight directions before narrowing to methods:
    repositories, talks, demos, or engineering reports.
 3. Comparable competitions and top submissions. Compare metrics, data,
    and constraints. Verify placement from official results and the
-   implementation from the team's materials. Label partial analogues
-   and record which close candidates you ruled out.
+   implementation from the team's materials. For a requested solution
+   library or collection of scored code, use the workflow below and use
+   its verified cases here. Label partial analogues and record which
+   close candidates you ruled out.
 4. Failures, counterexamples, and instructive work outside the prizes.
 5. Analogues in other domains that face the same technical difficulty.
 6. Rules clarifications, historical judging, and organizer commentary.
@@ -92,6 +95,22 @@ Finish when each decisive criterion has supporting evidence or a
 documented gap, and each direction has a coverage entry with findings,
 limitations, or a reason it does not apply. If necessary information is
 unavailable, preserve the usable results and state what remains undecidable.
+
+## Collect a solution library when requested
+
+After verifying the target brief, open `../eruo-solutions/SKILL.md` from
+this Explore installation. Pass the event, edition and exact track,
+task, data, metric, evaluation split, permitted sources, and the requested
+library location and depth. Follow that skill for historical track
+selection, delegation and collection. General research can proceed
+independently while the library workers are active.
+
+Open the returned index and relevant cards before using their findings.
+Link the index and applicable cards from the comparable-competitions
+coverage in `evidence.md`. Record transfer limits and incomplete
+collection alongside the findings. Give the saved index path in the
+reply. If the sibling is missing or the library save is blocked, report
+the path and continue the independent research with available sources.
 
 ## Write evidence.md
 

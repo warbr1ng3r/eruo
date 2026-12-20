@@ -2,8 +2,8 @@
 name: eruo-strategy
 description: >-
   Compares approaches using evidence.md or starts with Explore for a new
-  research task. Writes plan.md after a chosen or delegated decision and
-  updates it as checks confirm or invalidate the approach.
+  research task. Uses saved competition solutions for hypotheses and
+  writes or updates a plan after a decision or check.
 ---
 
 # Eruo Strategy
@@ -17,6 +17,11 @@ attribution and scope of an earlier user choice before carrying it forward.
 
 ## Choose the mode
 
+- Library-first hypotheses or a quick comparison explicitly requested from
+  saved solutions. Use the supplied target brief and library before starting
+  new research. Answer from what those inputs support, with gaps and a
+  measurable check. For a requested plan, use the verified current-track
+  evidence and decision steps below.
 - New task or research extension. Open `../eruo-explore/SKILL.md` relative
   to this installation. Pass the brief and factual constraints. Let
   Explore consider the full problem before comparing preferred solutions.
@@ -78,9 +83,10 @@ writing a new plan.
 
 ## Read and compare
 
-Read `evidence_path` directly, including the brief, index, relevant
-records and counterexamples. Use the current `dossier_path` to present the
-research to the user. For a combined run, show it once before presenting
+When working from saved track evidence, read `evidence_path` directly,
+including the brief, index, relevant records and counterexamples. Use the
+current `dossier_path` to present the research to the user. For a combined
+run, show it once before presenting
 alternatives. Use verified absolute paths for local file links in chat,
 including citations carried over from the dossier or evidence. Resolve
 relative citations from the document that contains them. If the decision
@@ -90,6 +96,32 @@ When using saved evidence, attribute the rule to that file and its recorded
 check date if available. Reserve claims of a fresh verification for sources
 you opened and checked during this run. Keep gaps visible when they limit
 the comparison.
+
+### Use a saved competition solution library
+
+For ML competition hypotheses or comparisons, look for the user's explicit
+library path, a link from verified research, or the project default
+`knowledge/solutions/index.md`, in that order. Honor requests to use only
+specified evidence. Library records describe historical tracks. Compare the
+task, data, metric, validation and rules against the current brief before
+transferring any technique. Keep historical scores with their own metrics
+and scope.
+
+Use the index to select a few relevant ledgers and cards. For code-level
+claims, follow the card's local snapshot or pinned source and read the
+pertinent files, including configurations or call sites that change the
+behavior. Cite the card and precise code location. Carry forward any
+uncertainty about whether the code matches the scored submission.
+
+Use the plan's prior checks when choosing which question to look up next.
+Give the proposed adaptation, baseline, evaluation split and success
+criterion for the target. For a combination, identify which solution
+supports each part and suggest a comparison that can distinguish their
+effects. If coverage is thin, state the gap and use Explore's collection
+workflow when the request includes further research. Use the library
+read-only during a lookup.
+
+### Compare approaches
 
 Compare materially different approaches, including user ideas. For each,
 explain:

@@ -10,7 +10,7 @@
 Открой терминал в проекте, где хочешь использовать Eruo, и выполни:
 
 ```sh
-npx skills@1.11.0 add warbr1ng3r/eruo --skill eruo-scout eruo-explore eruo-strategy --copy
+npx skills@1.11.0 add warbr1ng3r/eruo --skill eruo-scout eruo-explore eruo-solutions eruo-strategy --copy
 ```
 
 Выбери агента, когда установщик предложит это сделать. Чтобы указать его сразу,
@@ -36,9 +36,9 @@ git clone https://github.com/warbr1ng3r/eruo.git
 
 В целевом проекте выполни ту же команду установки, указав абсолютный путь к
 локальной копии вместо `warbr1ng3r/eruo`. Для ручной установки скопируй из
-репозитория папки `skills/eruo-scout`, `skills/eruo-explore` и
-`skills/eruo-strategy` целиком в каталог скиллов своего агента.
-Положи их рядом, чтобы Scout и Strategy могли открыть Explore.
+репозитория папки `skills/eruo-scout`, `skills/eruo-explore`,
+`skills/eruo-solutions` и `skills/eruo-strategy` целиком в каталог скиллов
+своего агента. Положи их рядом, чтобы скиллы могли передавать друг другу задачи.
 
 Если агент показывает две копии скилла, проектную и глобальную, выбери
 нужный путь или используй явный вызов ниже. Codex показывает одноимённые
@@ -56,6 +56,7 @@ Strategy может сравнить подходы по сохранённой 
 
 Для поиска соревнований или сравнения треков укажи `eruo-scout/SKILL.md`.
 Для исследования укажи `eruo-explore/SKILL.md`.
+Для сбора или пополнения библиотеки решений укажи `eruo-solutions/SKILL.md`.
 
 ## Обновление и удаление
 
@@ -67,7 +68,7 @@ Strategy может сравнить подходы по сохранённой 
 Для удаления скиллов Eruo из текущего проекта подойдёт эта команда.
 
 ```sh
-npx skills@1.11.0 remove eruo-scout eruo-explore eruo-strategy
+npx skills@1.11.0 remove eruo-scout eruo-explore eruo-solutions eruo-strategy
 ```
 
 Для удаления глобальной установки добавь `-g`. Если устанавливал вручную,
